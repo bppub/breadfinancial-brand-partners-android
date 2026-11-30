@@ -60,6 +60,7 @@ fun PopupDialog.fetchWebViewPlacement() {
 fun PopupDialog.fetchData(requestBody: PlacementRequest) {
     val apiUrl = BreadPartnersSDK
         .getInstance()
+        .dependencies
         .endpointProvider
         .url(APIEndpoint.GeneratePlacements)
     CoroutineScope(Dispatchers.Main).launch {

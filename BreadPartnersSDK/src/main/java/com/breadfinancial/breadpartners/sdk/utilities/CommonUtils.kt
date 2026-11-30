@@ -69,7 +69,9 @@ class CommonUtils {
         )
 
         return try {
-            val urlComponents = BreadPartnersSDK.getInstance().endpointProvider.url(APIEndpoint.RtpsWebUrl("offer"))
+            val urlComponents = BreadPartnersSDK.getInstance().dependencies.endpointProvider.url(
+                APIEndpoint.RtpsWebUrl("offer"),
+            )
             val queryString =
                 queryParams
                     .filterValues { it != null }
@@ -180,7 +182,10 @@ class CommonUtils {
         )
 
         return try {
-            val urlComponents = BreadPartnersSDK.getInstance().endpointProvider.url(APIEndpoint.BpsWebUrl)
+            val urlComponents = BreadPartnersSDK
+                .getInstance()
+                .dependencies.endpointProvider
+                .url(APIEndpoint.BpsWebUrl)
             val queryString =
                 queryParams
                     .filterValues { it != null }

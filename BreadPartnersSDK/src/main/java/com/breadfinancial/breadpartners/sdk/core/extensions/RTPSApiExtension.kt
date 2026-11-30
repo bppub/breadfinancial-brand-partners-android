@@ -149,7 +149,7 @@ internal fun BreadPartnersSDK.rtpsCall(
             ""
         }
 
-        val apiUrl = endpointProvider.url(
+        val apiUrl = dependencies.endpointProvider.url(
             if (isPrescreen) APIEndpoint.Prescreen else APIEndpoint.VirtualLookup,
         )
         val rtpsRequestBuilder = RTPSRequestBuilder(
@@ -270,7 +270,7 @@ fun BreadPartnersSDK.fetchRTPSData(
     viewContext: Context,
     callback: (BreadPartnerEvent) -> Unit,
 ) {
-    val apiUrl = endpointProvider.url(APIEndpoint.GeneratePlacements)
+    val apiUrl = dependencies.endpointProvider.url(APIEndpoint.GeneratePlacements)
 
     val webUrl: String? = if (placementsConfiguration.rtpsData?.customerAcceptedOffer == true) {
         CommonUtils()

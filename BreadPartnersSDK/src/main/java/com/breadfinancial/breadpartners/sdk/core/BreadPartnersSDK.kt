@@ -16,9 +16,8 @@ import android.annotation.SuppressLint
 import android.app.Application
 import android.content.Context
 import android.util.Log
+import com.breadfinancial.breadpartners.sdk.breadpartners.SDKDependencies
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.APIEndpoint
-import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.APIEndpointProviding
-import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.LiveAPIEndpointProvider
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPMethod
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.decodeJSON
 import com.breadfinancial.breadpartners.sdk.core.extensions.fetchPlacementData
@@ -57,9 +56,7 @@ class BreadPartnersSDK private constructor() {
     internal lateinit var integrationKey: String
     internal lateinit var application: Application
     internal var brandConfiguration: BrandConfigResponse? = null
-    internal var sdkEnvironment: BreadPartnersEnvironment = BreadPartnersEnvironment.STAGE
-    internal var endpointProvider: APIEndpointProviding =
-        LiveAPIEndpointProvider(BreadPartnersEnvironment.STAGE)
+    internal lateinit var dependencies: SDKDependencies
     internal var enableLog: Boolean = false
     private val brandConfigDeferred = CompletableDeferred<Unit>()
     private var isInitialized = false
@@ -79,10 +76,35 @@ class BreadPartnersSDK private constructor() {
         enableLog: Boolean = false,
         application: Application,
     ) {
+        setup(
+            integrationKey = integrationKey,
+            enableLog = enableLog,
+            application = application,
+            dependencies = SDKDependencies.live(environment),
+        )
+    }
+
+    /**
+     * Internal entry point for SDK setup that accepts pre-built [dependencies].
+     *
+     * The public [setup] delegates here with [SDKDependencies.live]. Tests can call this
+     * overload directly to inject fakes without touching the network or the public API.
+     * Marks the SDK as initialized and starts fetching the brand configuration.
+     *
+     * @param integrationKey A unique key specific to the brand.
+     * @param enableLog Set this to `true` to see debug logs.
+     * @param application `Application` context for the entire app.
+     * @param dependencies The injectable dependencies (environment, HTTP client factory, endpoint provider).
+     */
+    internal fun setup(
+        integrationKey: String,
+        enableLog: Boolean,
+        application: Application,
+        dependencies: SDKDependencies,
+    ) {
         this.integrationKey = integrationKey
         this.application = application
-        this.sdkEnvironment = environment
-        this.endpointProvider = LiveAPIEndpointProvider(environment)
+        this.dependencies = dependencies
         this.enableLog = enableLog
         this.isInitialized = true
         fetchBrandConfig()
@@ -92,7 +114,7 @@ class BreadPartnersSDK private constructor() {
      * Retrieves brand-specific configurations, such as the Recaptcha key.
      */
     private fun fetchBrandConfig() {
-        val apiUrl = endpointProvider.url(APIEndpoint.BrandConfig(integrationKey))
+        val apiUrl = dependencies.endpointProvider.url(APIEndpoint.BrandConfig(integrationKey))
         APIClient().request(
             url = apiUrl,
             method = HTTPMethod.GET,
