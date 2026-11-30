@@ -312,4 +312,3 @@ class HttpURLConnectionHTTPClientTest {
         assertEquals(listOf("request"), log.recordedMessages)
     }
 }
-
