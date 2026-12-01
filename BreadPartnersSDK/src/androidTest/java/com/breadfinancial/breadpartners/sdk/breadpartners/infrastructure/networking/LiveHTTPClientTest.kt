@@ -55,7 +55,10 @@ class LiveHTTPClientTest {
             ),
         )
 
-    private fun client(session: HTTPDataLoadingSpy, logger: Logger = Logger()) = LiveHTTPClient(session, logger = logger)
+    private fun client(
+        session: HTTPDataLoadingSpy,
+        logger: Logger = Logger(),
+    ) = LiveHTTPClient(session, logger = logger)
 
     private fun request(
         headers: Map<String, String> = emptyMap(),
