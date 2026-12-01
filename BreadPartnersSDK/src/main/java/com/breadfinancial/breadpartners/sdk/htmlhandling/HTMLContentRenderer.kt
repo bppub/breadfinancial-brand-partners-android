@@ -14,6 +14,7 @@ package com.breadfinancial.breadpartners.sdk.htmlhandling
 
 import android.content.Context
 import com.breadfinancial.breadpartners.sdk.analytics.AnalyticsManager
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.models.BrandConfiguration
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
 import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration
 import com.breadfinancial.breadpartners.sdk.core.models.PlacementsConfiguration
@@ -23,7 +24,6 @@ import com.breadfinancial.breadpartners.sdk.htmlhandling.uicomponents.models.Pla
 import com.breadfinancial.breadpartners.sdk.htmlhandling.uicomponents.models.PopupPlacementModel
 import com.breadfinancial.breadpartners.sdk.htmlhandling.uicomponents.models.TextPlacementModel
 import com.breadfinancial.breadpartners.sdk.htmlhandling.uicomponents.popup.PopupDialog
-import com.breadfinancial.breadpartners.sdk.networking.models.BrandConfigResponse
 import com.breadfinancial.breadpartners.sdk.networking.models.PlacementsResponse
 import com.breadfinancial.breadpartners.sdk.utilities.Constants
 import com.breadfinancial.breadpartners.sdk.utilities.Logger
@@ -31,11 +31,11 @@ import com.breadfinancial.breadpartners.sdk.utilities.Logger
 /**
  * Responsible for parsing HTML content and rendering corresponding native UI elements.
  */
-class HTMLContentRenderer(
+class HTMLContentRenderer internal constructor(
     val integrationKey: String,
     var merchantConfiguration: MerchantConfiguration?,
     var placementsConfiguration: PlacementsConfiguration?,
-    var brandConfiguration: BrandConfigResponse?,
+    internal var brandConfiguration: BrandConfiguration?,
     var splitTextAndAction: Boolean = false,
     val callback: (BreadPartnerEvent) -> Unit?,
 ) {
