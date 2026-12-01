@@ -14,28 +14,39 @@ package com.breadfinancial.breadpartners.sdk.breadpartners
 
 import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.networking.HTTPClientFactory
 import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.networking.LiveHTTPClientFactory
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.BrandConfigurationService
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.protocols.BrandConfigurationServicing
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.service.BrandConfigurationDependencies
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.APIEndpointProviding
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.LiveAPIEndpointProvider
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
 
 /**
  * Holds the SDK's injectable dependencies.
- * Includes the active [environment] and networking-related dependencies.
+ * Includes the active [environment], networking-related dependencies, and the brand configuration service.
  */
 internal class SDKDependencies(
     val environment: BreadPartnersEnvironment,
     val httpClientFactory: HTTPClientFactory,
     val endpointProvider: APIEndpointProviding,
+    val brandConfigurationService: BrandConfigurationServicing,
 ) {
     companion object {
         /**
          * Builds the production dependency graph for the given [environment].
          */
-        fun live(environment: BreadPartnersEnvironment): SDKDependencies =
-            SDKDependencies(
+        fun live(environment: BreadPartnersEnvironment): SDKDependencies {
+            val endpointProvider = LiveAPIEndpointProvider(environment)
+            return SDKDependencies(
                 environment = environment,
                 httpClientFactory = LiveHTTPClientFactory(),
-                endpointProvider = LiveAPIEndpointProvider(environment),
+                endpointProvider = endpointProvider,
+                brandConfigurationService = BrandConfigurationService(
+                    dependencies = BrandConfigurationDependencies(
+                        endpointProvider = endpointProvider,
+                    ),
+                ),
             )
+        }
     }
 }
