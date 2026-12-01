@@ -14,6 +14,8 @@ package com.breadfinancial.breadpartners.sdk.breadpartners
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.networking.LiveHTTPClientFactory
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.BrandConfigurationService
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.service.BrandConfigurationDependencies
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.APIEndpoint
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.LiveAPIEndpointProvider
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
@@ -29,14 +31,19 @@ class SDKDependenciesTest {
     fun initializerPreservesDependencies() {
         val endpointProvider = LiveAPIEndpointProvider(BreadPartnersEnvironment.STAGE)
         val httpClientFactory = LiveHTTPClientFactory()
+        val brandConfigurationService = BrandConfigurationService(
+            dependencies = BrandConfigurationDependencies(endpointProvider = endpointProvider),
+        )
         val dependencies = SDKDependencies(
             environment = BreadPartnersEnvironment.STAGE,
             httpClientFactory = httpClientFactory,
             endpointProvider = endpointProvider,
+            brandConfigurationService = brandConfigurationService,
         )
         assertEquals(BreadPartnersEnvironment.STAGE, dependencies.environment)
         assertSame(httpClientFactory, dependencies.httpClientFactory)
         assertSame(endpointProvider, dependencies.endpointProvider)
+        assertSame(brandConfigurationService, dependencies.brandConfigurationService)
         assertEquals(
             endpointProvider.url(APIEndpoint.Prescreen),
             dependencies.endpointProvider.url(APIEndpoint.Prescreen),
@@ -49,6 +56,7 @@ class SDKDependenciesTest {
         assertEquals(BreadPartnersEnvironment.UAT, dependencies.environment)
         assertTrue(dependencies.httpClientFactory is LiveHTTPClientFactory)
         assertTrue(dependencies.endpointProvider is LiveAPIEndpointProvider)
+        assertTrue(dependencies.brandConfigurationService is BrandConfigurationService)
         assertEquals(
             "https://acquire1uat.comenity.net/api/prescreen",
             dependencies.endpointProvider.url(APIEndpoint.Prescreen).toString(),
