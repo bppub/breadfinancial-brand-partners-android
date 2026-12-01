@@ -13,6 +13,7 @@
 package com.breadfinancial.breadpartners.sdk.networking
 
 import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.device.DeviceInformationProvider
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPMethod
 import com.breadfinancial.breadpartners.sdk.utilities.Constants
 import com.breadfinancial.breadpartners.sdk.utilities.Logger
 import com.google.gson.Gson
@@ -33,14 +34,6 @@ sealed class Result<out T> {
     data class Failure(
         val error: Throwable,
     ) : Result<Nothing>()
-}
-
-enum class HTTPMethod(
-    val value: String,
-) {
-    GET("GET"),
-    POST("POST"),
-    OPTIONS("OPTIONS"),
 }
 
 /**
