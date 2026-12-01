@@ -53,6 +53,7 @@ jobs:
           script: ./gradlew :BreadPartnersSDK:connectedDebugAndroidTest :BreadPartnersSDK:createDebugAndroidTestCoverageReport
 
       - name: Publish combined coverage check run
+        if: always()
         uses: actions/github-script@v8
         with:
           script: |
