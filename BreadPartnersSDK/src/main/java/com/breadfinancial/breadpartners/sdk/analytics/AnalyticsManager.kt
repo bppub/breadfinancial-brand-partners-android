@@ -122,7 +122,10 @@ class AnalyticsManager {
         apiEndpoint: APIEndpoint,
     ) {
         val payload = createAnalyticsPlacementPayload(name, placementResponse)
-        val apiUrl = BreadPartnersSDK.getInstance().endpointProvider.url(apiEndpoint)
+        val apiUrl = BreadPartnersSDK
+            .getInstance()
+            .dependencies.endpointProvider
+            .url(apiEndpoint)
         sendAnalyticsPayload(apiUrl, payload)
     }
 

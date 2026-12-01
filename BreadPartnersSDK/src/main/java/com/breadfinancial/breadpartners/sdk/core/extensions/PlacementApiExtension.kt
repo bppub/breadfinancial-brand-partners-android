@@ -43,7 +43,7 @@ fun BreadPartnersSDK.fetchPlacementData(
     callback: (BreadPartnerEvent) -> Unit,
     cookies: String? = null,
 ) {
-    val apiUrl = endpointProvider.url(APIEndpoint.GeneratePlacements)
+    val apiUrl = dependencies.endpointProvider.url(APIEndpoint.GeneratePlacements)
     val builder = PlacementRequestBuilder(
         integrationKey = integrationKey,
         merchantConfiguration,
