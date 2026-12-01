@@ -73,4 +73,3 @@ private data class BrandConfigurationPayload(
     val rskProdNativeAndroid: String? = "",
     val test: String? = "",
 )
-

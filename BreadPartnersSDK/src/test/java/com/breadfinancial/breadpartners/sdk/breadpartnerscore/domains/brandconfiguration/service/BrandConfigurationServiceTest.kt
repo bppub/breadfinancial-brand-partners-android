@@ -40,32 +40,35 @@ class BrandConfigurationServiceTest {
     private val endpointProvider = FakeEndpointProvider()
 
     @Test
-    fun fetchRequestsBrandConfigWithGetAndDecodesBody() = runBlocking {
-        val client = FakeHTTPClient(response = "body")
-        val decoder = FakeDecoder(result = configuration)
-        val service = service(decoder = decoder)
+    fun fetchRequestsBrandConfigWithGetAndDecodesBody() =
+        runBlocking {
+            val client = FakeHTTPClient(response = "body")
+            val decoder = FakeDecoder(result = configuration)
+            val service = service(decoder = decoder)
 
-        val result = service.fetch("brand-1", client)
+            val result = service.fetch("brand-1", client)
 
-        assertSame(configuration, result)
-        assertEquals("https://brands.test/brands/brand-1/config", client.lastRequest?.url.toString())
-        assertEquals(HTTPMethod.GET, client.lastRequest?.method)
-        assertEquals("body", decoder.lastInput)
-    }
-
-    @Test
-    fun fetchReturnsNullWhenRequestFails() = runBlocking {
-        val service = service(decoder = FakeDecoder(result = configuration))
-
-        assertNull(service.fetch("brand-1", FailingHTTPClient()))
-    }
+            assertSame(configuration, result)
+            assertEquals("https://brands.test/brands/brand-1/config", client.lastRequest?.url.toString())
+            assertEquals(HTTPMethod.GET, client.lastRequest?.method)
+            assertEquals("body", decoder.lastInput)
+        }
 
     @Test
-    fun fetchReturnsNullWhenDecodingFails() = runBlocking {
-        val service = service(decoder = FailingDecoder())
+    fun fetchReturnsNullWhenRequestFails() =
+        runBlocking {
+            val service = service(decoder = FakeDecoder(result = configuration))
 
-        assertNull(service.fetch("brand-1", FakeHTTPClient(response = "bad")))
-    }
+            assertNull(service.fetch("brand-1", FailingHTTPClient()))
+        }
+
+    @Test
+    fun fetchReturnsNullWhenDecodingFails() =
+        runBlocking {
+            val service = service(decoder = FailingDecoder())
+
+            assertNull(service.fetch("brand-1", FakeHTTPClient(response = "bad")))
+        }
 
     @Test
     fun fetchRethrowsCancellation() {
@@ -91,7 +94,9 @@ class BrandConfigurationServiceTest {
             URL("https://brands.test/brands/${(endpoint as APIEndpoint.BrandConfig).brandId}/config")
     }
 
-    private class FakeHTTPClient(private val response: String) : HTTPClient {
+    private class FakeHTTPClient(
+        private val response: String,
+    ) : HTTPClient {
         var lastRequest: HTTPRequest? = null
 
         override suspend fun request(request: HTTPRequest): String {
@@ -108,7 +113,9 @@ class BrandConfigurationServiceTest {
         override suspend fun request(request: HTTPRequest): String = throw CancellationException("cancelled")
     }
 
-    private class FakeDecoder(private val result: BrandConfiguration) : BrandConfigurationResponseDecoding {
+    private class FakeDecoder(
+        private val result: BrandConfiguration,
+    ) : BrandConfigurationResponseDecoding {
         var lastInput: String? = null
 
         override fun decode(json: String): BrandConfiguration {
@@ -121,4 +128,3 @@ class BrandConfigurationServiceTest {
         override fun decode(json: String): BrandConfiguration = throw IllegalArgumentException("bad json")
     }
 }
-

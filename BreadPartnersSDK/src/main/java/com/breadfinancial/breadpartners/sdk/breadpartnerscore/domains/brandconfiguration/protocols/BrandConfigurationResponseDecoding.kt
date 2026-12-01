@@ -22,4 +22,3 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfi
 internal interface BrandConfigurationResponseDecoding {
     fun decode(json: String): BrandConfiguration
 }
-
