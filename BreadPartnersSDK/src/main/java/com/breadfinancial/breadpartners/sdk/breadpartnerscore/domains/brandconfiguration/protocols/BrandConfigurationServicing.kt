@@ -26,4 +26,3 @@ internal interface BrandConfigurationServicing {
         httpClient: HTTPClient,
     ): BrandConfiguration?
 }
-

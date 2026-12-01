@@ -19,7 +19,8 @@ import org.junit.Test
 class LiveBrandConfigurationResponseDecoderTest {
     private val decoder = LiveBrandConfigurationResponseDecoder()
 
-    private val fullPayload = """
+    private val fullPayload =
+        """
         {"config":{
             "rsk_UAT_NATIVE_IOS":"uat-ios",
             "rsk_UAT_NATIVE_ANDROID":"uat-android",
@@ -28,7 +29,7 @@ class LiveBrandConfigurationResponseDecoderTest {
             "rsk_PROD_NATIVE_IOS":"prod-ios",
             "rsk_PROD_NATIVE_ANDROID":"prod-android"
         }}
-    """.trimIndent()
+        """.trimIndent()
 
     @Test
     fun decodesAndroidKeysForEachEnvironment() {

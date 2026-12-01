@@ -20,4 +20,3 @@ internal class BrandConfigurationDependencies(
     val endpointProvider: APIEndpointProviding,
     val responseDecoder: BrandConfigurationResponseDecoding = LiveBrandConfigurationResponseDecoder(),
 )
-

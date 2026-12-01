@@ -39,19 +39,18 @@ class BrandConfigurationDependenciesTest {
     }
 
     @Test
-    fun serviceWithDefaultDecoderDecodesLivePayload() = runBlocking {
-        val service = BrandConfigurationService(
-            BrandConfigurationDependencies(endpointProvider = endpointProvider),
-        )
-        val httpClient = object : HTTPClient {
-            override suspend fun request(request: HTTPRequest): String =
-                """{"config":{"rsk_STAGE_NATIVE_ANDROID":"stage-key"}}"""
+    fun serviceWithDefaultDecoderDecodesLivePayload() =
+        runBlocking {
+            val service = BrandConfigurationService(
+                BrandConfigurationDependencies(endpointProvider = endpointProvider),
+            )
+            val httpClient = object : HTTPClient {
+                override suspend fun request(request: HTTPRequest): String =
+                    """{"config":{"rsk_STAGE_NATIVE_ANDROID":"stage-key"}}"""
+            }
+
+            val configuration = service.fetch("brand-key", httpClient)
+
+            assertEquals("stage-key", configuration?.stageRecaptchaSiteKey)
         }
-
-        val configuration = service.fetch("brand-key", httpClient)
-
-        assertEquals("stage-key", configuration?.stageRecaptchaSiteKey)
-    }
 }
-
-
