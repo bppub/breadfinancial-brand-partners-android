@@ -13,6 +13,7 @@
 package com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.networking
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.logging.Logger
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPDataLoading
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPRequest
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPResponse
@@ -26,7 +27,7 @@ import org.junit.runner.RunWith
 class HTTPClientFactoryTest {
     @Test
     fun liveFactoryMakesHTTPClient() {
-        val client = LiveHTTPClientFactory().makeClient()
+        val client = LiveHTTPClientFactory().makeClient(logger = Logger())
 
         assertTrue(client is LiveHTTPClient)
     }
