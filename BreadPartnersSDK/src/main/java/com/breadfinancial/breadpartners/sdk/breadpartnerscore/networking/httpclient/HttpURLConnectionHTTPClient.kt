@@ -10,7 +10,6 @@
 //  © 2026 Bread Financial
 //------------------------------------------------------------------------------
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient
-import com.breadfinancial.breadpartners.sdk.utilities.Logger
 import org.json.JSONObject
 
 /** Non-2xx HTTP response. */
@@ -40,22 +39,8 @@ class SecurityChallengeException(
 class HttpURLConnectionHTTPClient(
     private val dataLoader: HTTPDataLoading = HttpURLConnectionDataLoader(),
     private val defaultHeaders: suspend () -> Map<String, String> = { emptyMap() },
-    private val logRequest: (HTTPRequest, Map<String, String>) -> Unit = { request, headers ->
-        Logger.logRequestDetails(
-            request.url.toString(),
-            request.method.value,
-            headers,
-            request.body,
-        )
-    },
-    private val logResponse: (HTTPRequest, HTTPResponse) -> Unit = { request, response ->
-        Logger.logResponseDetails(
-            request.url.toString(),
-            response.statusCode,
-            response.headers,
-            response.body.toByteArray(),
-        )
-    },
+    private val logRequest: (HTTPRequest, Map<String, String>) -> Unit = { _, _ -> },
+    private val logResponse: (HTTPRequest, HTTPResponse) -> Unit = { _, _ -> },
 ) : HTTPClient {
     override suspend fun request(request: HTTPRequest): String {
         val headers = mutableMapOf("Content-Type" to "application/json")
