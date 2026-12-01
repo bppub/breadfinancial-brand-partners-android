@@ -17,7 +17,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.logging
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPClient
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPDataLoading
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPRequest
-import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HttpURLConnectionDataLoader
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HttpURLConnectionHTTPClient
 import com.breadfinancial.breadpartners.sdk.utilities.Constants
 
@@ -29,7 +28,7 @@ import com.breadfinancial.breadpartners.sdk.utilities.Constants
  * override these defaults. Request and response details are logged via [logger].
  */
 internal class LiveHTTPClient(
-    dataLoader: HTTPDataLoading = HttpURLConnectionDataLoader(),
+    dataLoader: HTTPDataLoading,
     logger: Logger,
 ) : HTTPClient {
     private val delegate = HttpURLConnectionHTTPClient(
