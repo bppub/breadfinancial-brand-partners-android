@@ -28,6 +28,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.fragment.app.DialogFragment
 import com.breadfinancial.breadpartners.sdk.R
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.models.BrandConfiguration
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
 import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration
 import com.breadfinancial.breadpartners.sdk.core.models.PlacementsConfiguration
@@ -36,7 +37,6 @@ import com.breadfinancial.breadpartners.sdk.htmlhandling.uicomponents.models.Pla
 import com.breadfinancial.breadpartners.sdk.htmlhandling.uicomponents.models.PopupPlacementModel
 import com.breadfinancial.breadpartners.sdk.htmlhandling.uicomponents.popup.extensions.dismissPopup
 import com.breadfinancial.breadpartners.sdk.htmlhandling.uicomponents.popup.extensions.setupUI
-import com.breadfinancial.breadpartners.sdk.networking.models.BrandConfigResponse
 import com.breadfinancial.breadpartners.sdk.utilities.LoaderIndicator
 import com.breadfinancial.breadpartners.sdk.utilities.imageloader.ImageLoaderUtil
 
@@ -44,13 +44,13 @@ import com.breadfinancial.breadpartners.sdk.utilities.imageloader.ImageLoaderUti
  * DialogFragment that renders a dynamic popup based on placement data,
  * handling UI rendering, user interactions, and event callbacks.
  */
-class PopupDialog(
+class PopupDialog internal constructor(
     internal val integrationKey: String,
     internal val popupModel: PopupPlacementModel,
     internal val overlayType: PlacementOverlayType,
     internal var merchantConfiguration: MerchantConfiguration?,
     internal var placementsConfiguration: PlacementsConfiguration?,
-    internal var brandConfiguration: BrandConfigResponse?,
+    internal var brandConfiguration: BrandConfiguration?,
     internal val callback: (BreadPartnerEvent) -> Unit?,
 ) : DialogFragment(),
     BreadFinancialWebViewInterstitial.WebViewRestartButtonListener {

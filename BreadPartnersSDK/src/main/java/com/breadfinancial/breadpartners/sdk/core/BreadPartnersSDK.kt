@@ -15,20 +15,14 @@ package com.breadfinancial.breadpartners.sdk.core
 import android.annotation.SuppressLint
 import android.app.Application
 import android.content.Context
-import android.util.Log
 import com.breadfinancial.breadpartners.sdk.breadpartners.SDKDependencies
-import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.APIEndpoint
-import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPMethod
-import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.decodeJSON
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.models.BrandConfiguration
 import com.breadfinancial.breadpartners.sdk.core.extensions.fetchPlacementData
 import com.breadfinancial.breadpartners.sdk.core.extensions.rtpsCall
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
 import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration
 import com.breadfinancial.breadpartners.sdk.core.models.PlacementsConfiguration
-import com.breadfinancial.breadpartners.sdk.networking.APIClient
-import com.breadfinancial.breadpartners.sdk.networking.Result
-import com.breadfinancial.breadpartners.sdk.networking.models.BrandConfigResponse
 import com.breadfinancial.breadpartners.sdk.utilities.BreadPartnerDefaults
 import com.breadfinancial.breadpartners.sdk.utilities.Logger
 import kotlinx.coroutines.CompletableDeferred
@@ -55,7 +49,7 @@ class BreadPartnersSDK private constructor() {
 
     internal lateinit var integrationKey: String
     internal lateinit var application: Application
-    internal var brandConfiguration: BrandConfigResponse? = null
+    internal var brandConfiguration: BrandConfiguration? = null
     internal lateinit var dependencies: SDKDependencies
     internal var enableLog: Boolean = false
     private val brandConfigDeferred = CompletableDeferred<Unit>()
@@ -107,39 +101,24 @@ class BreadPartnersSDK private constructor() {
         this.dependencies = dependencies
         this.enableLog = enableLog
         this.isInitialized = true
-        fetchBrandConfig()
+        fetchBrandConfiguration()
     }
 
     /**
-     * Retrieves brand-specific configurations, such as the Recaptcha key.
+     * Fetches the brand configuration through [SDKDependencies.brandConfigurationService].
+     * Leaves [brandConfiguration] as `null` on failure. Always completes [brandConfigDeferred]
+     * so callers waiting on it are released.
      */
-    private fun fetchBrandConfig() {
-        val apiUrl = dependencies.endpointProvider.url(APIEndpoint.BrandConfig(integrationKey))
-        APIClient().request(
-            url = apiUrl,
-            method = HTTPMethod.GET,
-            body = null,
-        ) { result ->
-            when (result) {
-                is Result.Success -> {
-                    decodeJSON(
-                        result.data.toString(),
-                        BrandConfigResponse::class.java,
-                        onSuccess = { response ->
-                            brandConfiguration = response
-                            brandConfigDeferred.complete(Unit)
-                        },
-                        onError = { error ->
-                            Log.i("", "")
-                            brandConfigDeferred.complete(Unit)
-                        },
+    private fun fetchBrandConfiguration() {
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                brandConfiguration =
+                    dependencies.brandConfigurationService.fetch(
+                        brandId = integrationKey,
+                        httpClient = dependencies.httpClientFactory.makeClient(),
                     )
-                }
-
-                is Result.Failure -> {
-                    Log.i("", "")
-                    brandConfigDeferred.complete(Unit)
-                }
+            } finally {
+                brandConfigDeferred.complete(Unit)
             }
         }
     }
