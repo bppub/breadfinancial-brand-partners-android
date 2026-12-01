@@ -18,7 +18,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CoreLoggerTest {
-
     @Test
     fun emitForwardsMessageToSink() {
         val messages = mutableListOf<String>()
@@ -135,14 +134,15 @@ class CoreLoggerTest {
         assertTrue(logger.loadingURLMessage("https://example.com/page").contains("https://example.com/page"))
         assertTrue(logger.reCaptchaTokenMessage("token-123").contains("token-123"))
         assertTrue(
-            logger.applicationResultMessage(mapOf("applicationId" to "app-1"))
+            logger
+                .applicationResultMessage(mapOf("applicationId" to "app-1"))
                 .contains("Application ID     : app-1"),
         )
         assertTrue(
-            logger.applicationResultMessage(emptyMap())
+            logger
+                .applicationResultMessage(emptyMap())
                 .contains("Application ID     : N/A"),
         )
         assertTrue(logger.webAnchorsMessage("anchor-data").contains("anchor-data"))
     }
 }
-
