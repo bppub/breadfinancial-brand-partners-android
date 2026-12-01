@@ -40,7 +40,10 @@ internal class Logger {
         callback = newCallback
     }
 
-    fun debugPrint(vararg items: Any?, separator: String = " ") {
+    fun debugPrint(
+        vararg items: Any?,
+        separator: String = " ",
+    ) {
         if (!isLoggingEnabled) return
         coreLogger.emit(items.joinToString(separator))
     }
@@ -153,4 +156,3 @@ internal class Logger {
         System.out.write("\n".toByteArray())
     }
 }
-

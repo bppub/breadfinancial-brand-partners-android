@@ -16,6 +16,7 @@ import android.annotation.SuppressLint
 import android.app.Application
 import android.content.Context
 import com.breadfinancial.breadpartners.sdk.breadpartners.SDKDependencies
+import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.logging.Logger
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.models.BrandConfiguration
 import com.breadfinancial.breadpartners.sdk.core.extensions.fetchPlacementData
 import com.breadfinancial.breadpartners.sdk.core.extensions.rtpsCall
@@ -24,11 +25,12 @@ import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
 import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration
 import com.breadfinancial.breadpartners.sdk.core.models.PlacementsConfiguration
 import com.breadfinancial.breadpartners.sdk.utilities.BreadPartnerDefaults
-import com.breadfinancial.breadpartners.sdk.utilities.Logger
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.logging.Logger as logger
+import com.breadfinancial.breadpartners.sdk.utilities.Logger as oldLogger
 
 /**
  * Primary interface class for interacting with the Bread Partners SDK.
@@ -115,7 +117,9 @@ class BreadPartnersSDK private constructor() {
                 brandConfiguration =
                     dependencies.brandConfigurationService.fetch(
                         brandId = integrationKey,
-                        httpClient = dependencies.httpClientFactory.makeClient(),
+                        httpClient = dependencies.httpClientFactory.makeClient(
+                            makeLogger(),
+                        ),
                     )
             } finally {
                 brandConfigDeferred.complete(Unit)
@@ -136,6 +140,19 @@ class BreadPartnersSDK private constructor() {
     }
 
     /**
+     * Creates and configures a logger instance for the SDK.
+     *
+     * @param callback An optional callback to handle logging events.
+     * @return A configured [Logger] instance.
+     */
+    internal fun makeLogger(callback: ((BreadPartnerEvent) -> Unit)? = null): Logger {
+        val logger = Logger()
+        logger.setLogging(enabled = enableLog)
+        callback?.let { logger.setCallback(it) }
+        return logger
+    }
+
+    /**
      * Use this function to display text placements in your app's UI.
      *
      * @param merchantConfiguration Provide user account details in this configuration.
@@ -152,7 +169,7 @@ class BreadPartnersSDK private constructor() {
         callback: (BreadPartnerEvent) -> Unit,
     ) {
         if (!checkInitialized(callback)) return
-        Logger.callback = callback
+        oldLogger.callback = callback
         CoroutineScope(Dispatchers.Main).launch {
             if (placementsConfiguration.popUpStyling == null) {
                 placementsConfiguration.popUpStyling =
@@ -188,7 +205,7 @@ class BreadPartnersSDK private constructor() {
         callback: (BreadPartnerEvent) -> Unit,
     ) {
         if (!checkInitialized(callback)) return
-        Logger.callback = callback
+        oldLogger.callback = callback
         CoroutineScope(Dispatchers.Main).launch {
             if (brandConfiguration == null) {
                 brandConfigDeferred.await()
@@ -221,7 +238,7 @@ class BreadPartnersSDK private constructor() {
         callback: (BreadPartnerEvent) -> Unit,
     ) {
         if (!checkInitialized(callback)) return
-        Logger.callback = callback
+        oldLogger.callback = callback
         CoroutineScope(Dispatchers.Main).launch {
             if (placementsConfiguration.popUpStyling == null) {
                 placementsConfiguration.popUpStyling =

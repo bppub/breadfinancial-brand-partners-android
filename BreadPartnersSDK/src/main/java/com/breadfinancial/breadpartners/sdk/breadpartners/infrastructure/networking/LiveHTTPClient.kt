@@ -30,7 +30,7 @@ import com.breadfinancial.breadpartners.sdk.utilities.Constants
  */
 internal class LiveHTTPClient(
     dataLoader: HTTPDataLoading = HttpURLConnectionDataLoader(),
-    logger: Logger = Logger(),
+    logger: Logger,
 ) : HTTPClient {
     private val delegate = HttpURLConnectionHTTPClient(
         dataLoader = dataLoader,

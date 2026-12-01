@@ -27,8 +27,9 @@ import java.nio.charset.StandardCharsets
  *
  * Intentional deviation from Swift: JSON is pretty-printed with Gson (2-space indent, `"key": value`).
  */
-internal class CoreLogger(private val sink: (String) -> Unit = {}) {
-
+internal class CoreLogger(
+    private val sink: (String) -> Unit = {},
+) {
     fun emit(message: String) {
         sink(message)
     }
@@ -67,9 +68,10 @@ internal class CoreLogger(private val sink: (String) -> Unit = {}) {
             "Status Code : $statusCode",
             "Headers :",
         )
-        lines += headers.mapNotNull { (key, values) ->
-            key?.let { "  $it: ${values.joinToString(", ")}" }
-        }.sorted()
+        lines += headers
+            .mapNotNull { (key, values) ->
+                key?.let { "  $it: ${values.joinToString(", ")}" }
+            }.sorted()
         lines += "Body        : ${formattedResponseBody(body)}"
         lines += "--------------------------------------------------\n"
         return lines.joinToString("\n")
@@ -131,7 +133,8 @@ internal class CoreLogger(private val sink: (String) -> Unit = {}) {
 
     private fun decodeUtf8Strict(bytes: ByteArray): String? =
         try {
-            StandardCharsets.UTF_8.newDecoder()
+            StandardCharsets.UTF_8
+                .newDecoder()
                 .onMalformedInput(CodingErrorAction.REPORT)
                 .onUnmappableCharacter(CodingErrorAction.REPORT)
                 .decode(ByteBuffer.wrap(bytes))
@@ -145,4 +148,3 @@ internal class CoreLogger(private val sink: (String) -> Unit = {}) {
         val PRETTY_GSON = GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create()
     }
 }
-

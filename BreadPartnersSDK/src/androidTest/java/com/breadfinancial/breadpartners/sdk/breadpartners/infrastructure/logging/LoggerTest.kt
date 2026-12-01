@@ -332,5 +332,3 @@ class LoggerTest {
         assertTrue(events.isEmpty())
     }
 }
-
-
