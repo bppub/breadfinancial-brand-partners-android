@@ -38,4 +38,3 @@ class AssertThrowsTest {
         assertEquals("boom", failure?.message)
     }
 }
-
