@@ -52,24 +52,35 @@ private data class BrandConfigurationPayload(
     val recaptchaSiteKeyQA: String? = "",
     val recaptchaSiteKeyPROD: String? = "",
     val recaptchaEnabledPROD: String? = "",
-    @SerializedName("AEMContent")
+    @SerializedName(SERIALIZED_AEM_CONTENT)
     val aemContent: String? = "",
-    @SerializedName("OVERRIDE_KEY")
+    @SerializedName(SERIALIZED_OVERRIDE_KEY)
     val overrideKey: String? = "",
     val clientName: String? = "",
     val prodAdServerUrl: String? = "",
     val qaAdServerUrl: String? = "",
-    @SerializedName("rsk_UAT_NATIVE_IOS")
+    @SerializedName(SERIALIZED_RSK_UAT_NATIVE_IOS)
     val rskUatNativeIos: String? = "",
-    @SerializedName("rsk_UAT_NATIVE_ANDROID")
+    @SerializedName(SERIALIZED_RSK_UAT_NATIVE_ANDROID)
     val rskUatNativeAndroid: String? = "",
-    @SerializedName("rsk_STAGE_NATIVE_IOS")
+    @SerializedName(SERIALIZED_RSK_STAGE_NATIVE_IOS)
     val rskStageNativeIos: String? = "",
-    @SerializedName("rsk_STAGE_NATIVE_ANDROID")
+    @SerializedName(SERIALIZED_RSK_STAGE_NATIVE_ANDROID)
     val rskStageNativeAndroid: String? = "",
-    @SerializedName("rsk_PROD_NATIVE_IOS")
+    @SerializedName(SERIALIZED_RSK_PROD_NATIVE_IOS)
     val rskProdNativeIos: String? = "",
-    @SerializedName("rsk_PROD_NATIVE_ANDROID")
+    @SerializedName(SERIALIZED_RSK_PROD_NATIVE_ANDROID)
     val rskProdNativeAndroid: String? = "",
     val test: String? = "",
-)
+) {
+    private companion object {
+        const val SERIALIZED_AEM_CONTENT = "AEMContent"
+        const val SERIALIZED_OVERRIDE_KEY = "OVERRIDE_KEY"
+        const val SERIALIZED_RSK_UAT_NATIVE_IOS = "rsk_UAT_NATIVE_IOS"
+        const val SERIALIZED_RSK_UAT_NATIVE_ANDROID = "rsk_UAT_NATIVE_ANDROID"
+        const val SERIALIZED_RSK_STAGE_NATIVE_IOS = "rsk_STAGE_NATIVE_IOS"
+        const val SERIALIZED_RSK_STAGE_NATIVE_ANDROID = "rsk_STAGE_NATIVE_ANDROID"
+        const val SERIALIZED_RSK_PROD_NATIVE_IOS = "rsk_PROD_NATIVE_IOS"
+        const val SERIALIZED_RSK_PROD_NATIVE_ANDROID = "rsk_PROD_NATIVE_ANDROID"
+    }
+}

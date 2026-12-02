@@ -30,8 +30,6 @@ internal class BrandConfigurationService(
                 ),
             )
             dependencies.responseDecoder.decode(body)
-        } catch (e: CancellationException) {
-            throw e
         } catch (e: Exception) {
             null
         }
