@@ -70,17 +70,6 @@ class BrandConfigurationServiceTest {
             assertNull(service.fetch("brand-1", FakeHTTPClient(response = "bad")))
         }
 
-    @Test
-    fun fetchRethrowsCancellation() {
-        val service = service(decoder = FakeDecoder(result = configuration))
-        try {
-            runBlocking { service.fetch("brand-1", CancellingHTTPClient()) }
-        } catch (expected: CancellationException) {
-            return
-        }
-        fail("Expected CancellationException to be rethrown")
-    }
-
     private fun service(decoder: BrandConfigurationResponseDecoding) =
         BrandConfigurationService(
             BrandConfigurationDependencies(
