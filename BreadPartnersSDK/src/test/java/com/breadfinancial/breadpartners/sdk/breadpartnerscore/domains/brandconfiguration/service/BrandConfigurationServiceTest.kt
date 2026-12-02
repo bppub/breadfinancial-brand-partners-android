@@ -20,7 +20,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendp
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPClient
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPMethod
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPRequest
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -95,10 +94,6 @@ class BrandConfigurationServiceTest {
 
     private class FailingHTTPClient : HTTPClient {
         override suspend fun request(request: HTTPRequest): String = throw IOException("network down")
-    }
-
-    private class CancellingHTTPClient : HTTPClient {
-        override suspend fun request(request: HTTPRequest): String = throw CancellationException("cancelled")
     }
 
     private class FakeDecoder(
