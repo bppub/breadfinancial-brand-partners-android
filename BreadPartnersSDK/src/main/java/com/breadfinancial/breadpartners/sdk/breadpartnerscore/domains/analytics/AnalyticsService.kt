@@ -59,7 +59,8 @@ internal class AnalyticsService(
                         Constants.headerAcceptKey to Constants.headerAcceptValue,
                         Constants.headerAcceptEncodingKey to Constants.headerAcceptEncodingValue,
                         Constants.headerAcceptLanguageKey to Constants.headerAcceptLanguageValue,
-                        Constants.headerAccessControlRequestHeadersKey to Constants.headerAccessControlRequestHeadersValue,
+                        Constants.headerAccessControlRequestHeadersKey to
+                            Constants.headerAccessControlRequestHeadersValue,
                         Constants.headerAccessControlRequestMethodKey to Constants.headerAccessControlRequestMethodValue,
                     ),
                     body = Gson().toJson(payload).toByteArray(),
@@ -72,4 +73,3 @@ internal class AnalyticsService(
         }
     }
 }
-

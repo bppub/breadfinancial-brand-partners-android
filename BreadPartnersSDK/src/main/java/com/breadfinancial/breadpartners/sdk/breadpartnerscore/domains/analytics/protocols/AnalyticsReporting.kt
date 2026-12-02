@@ -27,4 +27,3 @@ internal interface AnalyticsReporting {
         placementResponse: PlacementsResponse,
     )
 }
-

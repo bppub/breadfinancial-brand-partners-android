@@ -34,4 +34,3 @@ internal enum class AnalyticsEvent(
                 CLICK_PLACEMENT -> APIEndpoint.ClickPlacement
             }
 }
-

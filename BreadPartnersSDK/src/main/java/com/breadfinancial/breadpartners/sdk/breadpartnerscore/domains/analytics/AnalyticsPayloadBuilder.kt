@@ -73,4 +73,3 @@ internal class AnalyticsPayloadBuilder {
         )
     }
 }
-

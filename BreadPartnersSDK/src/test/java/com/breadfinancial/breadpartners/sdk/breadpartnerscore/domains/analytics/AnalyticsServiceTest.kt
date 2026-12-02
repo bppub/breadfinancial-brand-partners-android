@@ -52,7 +52,10 @@ class AnalyticsServiceTest {
         assertEquals(HTTPMethod.OPTIONS, request.method)
         assertEquals("https://example.test/ViewPlacement", request.url.toString())
         assertEquals(Constants.headerAuthorityValue, request.headers[Constants.headerAuthorityKey])
-        assertEquals(Constants.headerAccessControlRequestMethodValue, request.headers[Constants.headerAccessControlRequestMethodKey])
+        assertEquals(
+            Constants.headerAccessControlRequestMethodValue,
+            request.headers[Constants.headerAccessControlRequestMethodKey],
+        )
         val body = String(requireNotNull(request.body))
         assertTrue(body.contains("\"name\":\"view-placement\""))
         assertTrue(body.contains("\"apiKey\":\"key\""))
@@ -74,7 +77,13 @@ class AnalyticsServiceTest {
             )
         }
 
-        assertEquals("https://example.test/ClickPlacement", httpClient.requests.first().url.toString())
+        assertEquals(
+            "https://example.test/ClickPlacement",
+            httpClient.requests
+                .first()
+                .url
+                .toString(),
+        )
     }
 
     @Test
@@ -96,4 +105,3 @@ class AnalyticsServiceTest {
         assertEquals(1, httpClient.requestCount)
     }
 }
-
