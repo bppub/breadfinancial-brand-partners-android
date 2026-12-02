@@ -12,6 +12,7 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.infrastructure.decoding
 
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.testsupport.testhelpers.assertThrows
 import org.junit.Assert.assertEquals
 import org.junit.Assert.fail
 import org.junit.Test
@@ -124,14 +125,5 @@ class LiveBrandConfigurationResponseDecoderTest {
     @Test
     fun malformedJSONThrows() {
         assertThrows { decoder.decode("{not json") }
-    }
-
-    private fun assertThrows(block: () -> Unit) {
-        try {
-            block()
-        } catch (expected: RuntimeException) {
-            return
-        }
-        fail("Expected an exception to be thrown")
     }
 }
