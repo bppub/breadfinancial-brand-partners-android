@@ -14,7 +14,6 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconf
 
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.testsupport.testhelpers.assertThrows
 import org.junit.Assert.assertEquals
-import org.junit.Assert.fail
 import org.junit.Test
 
 class LiveBrandConfigurationResponseDecoderTest {
