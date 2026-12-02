@@ -113,7 +113,10 @@ internal class LogFormatter {
         val text = decodeUtf8Strict(body) ?: return NO_BODY
         val element = runCatching { JsonParser.parseString(text) }.getOrNull()
         return when (element) {
-            is JsonObject, is JsonArray -> PRETTY_GSON.toJson(element)
+            is JsonObject, is JsonArray -> GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create().toJson(
+                element,
+            )
+
             else -> NO_BODY
         }
     }
@@ -139,6 +142,5 @@ internal class LogFormatter {
 
     private companion object {
         const val NO_BODY = "No Body"
-        val PRETTY_GSON = GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create()
     }
 }
