@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-//  File:          CoreLoggerTest.kt
+//  File:          LogFormatterTest.kt
 //  Author(s):     Bread Financial
 //  Date:          31 December 2026
 //
@@ -12,30 +12,14 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.logging
 
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-class CoreLoggerTest {
-    @Test
-    fun emitForwardsMessageToSink() {
-        val messages = mutableListOf<String>()
-        val logger = CoreLogger { messages += it }
-
-        logger.emit("hello")
-
-        assertEquals(listOf("hello"), messages)
-    }
-
-    @Test
-    fun defaultSinkAcceptsEmittedMessage() {
-        CoreLogger().emit("default sink")
-    }
-
+class LogFormatterTest {
     @Test
     fun requestMessageSortsHeadersAndFormatsJSONBody() {
-        val message = CoreLogger().requestMessage(
+        val message = LogFormatter().requestMessage(
             url = "https://example.com/request",
             method = "POST",
             headers = mapOf("Z-Header" to "last", "A-Header" to "first"),
@@ -50,7 +34,7 @@ class CoreLoggerTest {
 
     @Test
     fun requestMessageReportsMissingHeadersAndBody() {
-        val message = CoreLogger().requestMessage(
+        val message = LogFormatter().requestMessage(
             url = "https://example.com/request",
             method = "GET",
             headers = null,
@@ -63,7 +47,7 @@ class CoreLoggerTest {
 
     @Test
     fun requestMessageTreatsPlainTextAsMissingBody() {
-        val message = CoreLogger().requestMessage(
+        val message = LogFormatter().requestMessage(
             url = "https://example.com/request",
             method = "POST",
             headers = null,
@@ -75,7 +59,7 @@ class CoreLoggerTest {
 
     @Test
     fun responseMessageUsesPlainTextBody() {
-        val message = CoreLogger().responseMessage(
+        val message = LogFormatter().responseMessage(
             url = "https://example.com/response",
             statusCode = 503,
             headers = emptyMap(),
@@ -88,7 +72,7 @@ class CoreLoggerTest {
 
     @Test
     fun responseMessageSortsHeadersAndSkipsNullKeys() {
-        val message = CoreLogger().responseMessage(
+        val message = LogFormatter().responseMessage(
             url = "https://example.com/response",
             statusCode = 200,
             headers = mapOf(
@@ -105,7 +89,7 @@ class CoreLoggerTest {
 
     @Test
     fun responseMessageFormatsJSONBody() {
-        val message = CoreLogger().responseMessage(
+        val message = LogFormatter().responseMessage(
             url = "https://example.com/response",
             statusCode = 200,
             headers = emptyMap(),
@@ -117,7 +101,7 @@ class CoreLoggerTest {
 
     @Test
     fun responseMessageRejectsInvalidUTF8Body() {
-        val message = CoreLogger().responseMessage(
+        val message = LogFormatter().responseMessage(
             url = "https://example.com/response",
             statusCode = 200,
             headers = emptyMap(),
@@ -129,20 +113,20 @@ class CoreLoggerTest {
 
     @Test
     fun specializedMessagesContainTheirPayloads() {
-        val logger = CoreLogger()
+        val formatter = LogFormatter()
 
-        assertTrue(logger.loadingURLMessage("https://example.com/page").contains("https://example.com/page"))
-        assertTrue(logger.reCaptchaTokenMessage("token-123").contains("token-123"))
+        assertTrue(formatter.loadingURLMessage("https://example.com/page").contains("https://example.com/page"))
+        assertTrue(formatter.reCaptchaTokenMessage("token-123").contains("token-123"))
         assertTrue(
-            logger
+            formatter
                 .applicationResultMessage(mapOf("applicationId" to "app-1"))
                 .contains("Application ID     : app-1"),
         )
         assertTrue(
-            logger
+            formatter
                 .applicationResultMessage(emptyMap())
                 .contains("Application ID     : N/A"),
         )
-        assertTrue(logger.webAnchorsMessage("anchor-data").contains("anchor-data"))
+        assertTrue(formatter.webAnchorsMessage("anchor-data").contains("anchor-data"))
     }
 }

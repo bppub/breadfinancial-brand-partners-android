@@ -12,14 +12,14 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.logging
 
-import com.breadfinancial.breadpartners.sdk.breadpartnerscore.logging.CoreLogger
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.logging.LogFormatter
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
 import com.breadfinancial.breadpartners.sdk.htmlhandling.uicomponents.models.PopupPlacementModel
 import com.breadfinancial.breadpartners.sdk.htmlhandling.uicomponents.models.TextPlacementModel
 
 /**
  * Android logging facade. Mirrors the iOS `Logger`: holds the enabled flag and event callback,
- * delegates message formatting to [CoreLogger], and owns the placement-model logs that read Android types.
+ * delegates message formatting to [LogFormatter], and owns the placement-model logs that read Android types.
  */
 internal class Logger {
     companion object {
@@ -30,7 +30,7 @@ internal class Logger {
 
     private var isLoggingEnabled: Boolean = false
     private var callback: (BreadPartnerEvent) -> Unit = {}
-    private val coreLogger = CoreLogger(sink = ::publish)
+    private val formatter = LogFormatter()
 
     fun setLogging(enabled: Boolean) {
         isLoggingEnabled = enabled
@@ -45,12 +45,12 @@ internal class Logger {
         separator: String = " ",
     ) {
         if (!isLoggingEnabled) return
-        coreLogger.emit(items.joinToString(separator))
+        publish(items.joinToString(separator))
     }
 
     fun printLog(message: String) {
         if (!isLoggingEnabled) return
-        coreLogger.emit(message)
+        publish(message)
     }
 
     fun logRequestDetails(
@@ -60,7 +60,7 @@ internal class Logger {
         body: ByteArray?,
     ) {
         if (!isLoggingEnabled) return
-        printLog(coreLogger.requestMessage(url, method, headers, body))
+        printLog(formatter.requestMessage(url, method, headers, body))
     }
 
     fun logResponseDetails(
@@ -70,27 +70,27 @@ internal class Logger {
         body: ByteArray?,
     ) {
         if (!isLoggingEnabled) return
-        printLog(coreLogger.responseMessage(url, statusCode, headers, body))
+        printLog(formatter.responseMessage(url, statusCode, headers, body))
     }
 
     fun logLoadingURL(url: String) {
         if (!isLoggingEnabled) return
-        printLog(coreLogger.loadingURLMessage(url))
+        printLog(formatter.loadingURLMessage(url))
     }
 
     fun logReCaptchaToken(token: String) {
         if (!isLoggingEnabled) return
-        printLog(coreLogger.reCaptchaTokenMessage(token))
+        printLog(formatter.reCaptchaTokenMessage(token))
     }
 
     fun logApplicationResultDetails(payload: Map<String, Any?>) {
         if (!isLoggingEnabled) return
-        printLog(coreLogger.applicationResultMessage(payload))
+        printLog(formatter.applicationResultMessage(payload))
     }
 
     fun printWebAnchorLogs(data: String) {
         if (!isLoggingEnabled) return
-        printLog(coreLogger.webAnchorsMessage(data))
+        printLog(formatter.webAnchorsMessage(data))
     }
 
     fun logTextPlacementModelDetails(model: TextPlacementModel) {

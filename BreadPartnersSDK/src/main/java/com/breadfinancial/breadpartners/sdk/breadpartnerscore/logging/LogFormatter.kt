@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-//  File:          CoreLogger.kt
+//  File:          LogFormatter.kt
 //  Author(s):     Bread Financial
 //  Date:          31 December 2026
 //
@@ -22,18 +22,12 @@ import java.nio.charset.CodingErrorAction
 import java.nio.charset.StandardCharsets
 
 /**
- * Platform-independent log message builder. Mirrors the iOS `CoreLogger`.
- * Messages are delivered to [sink]; printing is the responsibility of the Android layer.
+ * Platform-independent log message formatter. Counterpart of the iOS `CoreLogger`.
+ * Only builds message strings; delivery is the responsibility of the Android layer.
  *
  * Intentional deviation from Swift: JSON is pretty-printed with Gson (2-space indent, `"key": value`).
  */
-internal class CoreLogger(
-    private val sink: (String) -> Unit = {},
-) {
-    fun emit(message: String) {
-        sink(message)
-    }
-
+internal class LogFormatter {
     fun requestMessage(
         url: String,
         method: String,
