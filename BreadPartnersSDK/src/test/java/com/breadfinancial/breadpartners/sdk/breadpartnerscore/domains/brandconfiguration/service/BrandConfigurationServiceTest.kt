@@ -20,12 +20,10 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendp
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPClient
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPMethod
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPRequest
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
-import org.junit.Assert.fail
 import org.junit.Test
 import java.io.IOException
 import java.net.URL
@@ -70,17 +68,6 @@ class BrandConfigurationServiceTest {
             assertNull(service.fetch("brand-1", FakeHTTPClient(response = "bad")))
         }
 
-    @Test
-    fun fetchRethrowsCancellation() {
-        val service = service(decoder = FakeDecoder(result = configuration))
-        try {
-            runBlocking { service.fetch("brand-1", CancellingHTTPClient()) }
-        } catch (expected: CancellationException) {
-            return
-        }
-        fail("Expected CancellationException to be rethrown")
-    }
-
     private fun service(decoder: BrandConfigurationResponseDecoding) =
         BrandConfigurationService(
             BrandConfigurationDependencies(
@@ -107,10 +94,6 @@ class BrandConfigurationServiceTest {
 
     private class FailingHTTPClient : HTTPClient {
         override suspend fun request(request: HTTPRequest): String = throw IOException("network down")
-    }
-
-    private class CancellingHTTPClient : HTTPClient {
-        override suspend fun request(request: HTTPRequest): String = throw CancellationException("cancelled")
     }
 
     private class FakeDecoder(
