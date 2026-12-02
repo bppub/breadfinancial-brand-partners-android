@@ -7,7 +7,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendp
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPClient
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPMethod
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPRequest
-import kotlinx.coroutines.CancellationException
 
 /**
  * Fetches and decodes the brand configuration.
