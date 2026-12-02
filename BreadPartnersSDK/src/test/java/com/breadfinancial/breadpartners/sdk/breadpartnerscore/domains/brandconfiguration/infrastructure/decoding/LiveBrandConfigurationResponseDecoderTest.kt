@@ -17,17 +17,33 @@ import org.junit.Assert.fail
 import org.junit.Test
 
 class LiveBrandConfigurationResponseDecoderTest {
+    companion object {
+        private const val CONFIG_KEY = "config"
+        private const val UAT_ANDROID_KEY = "rsk_UAT_NATIVE_ANDROID"
+        private const val STAGE_ANDROID_KEY = "rsk_STAGE_NATIVE_ANDROID"
+        private const val PROD_ANDROID_KEY = "rsk_PROD_NATIVE_ANDROID"
+        private const val UAT_ANDROID_VALUE = "uat-android"
+        private const val STAGE_ANDROID_VALUE = "stage-android"
+        private const val PROD_ANDROID_VALUE = "prod-android"
+        private const val UAT_IOS_KEY = "rsk_UAT_NATIVE_IOS"
+        private const val STAGE_IOS_KEY = "rsk_STAGE_NATIVE_IOS"
+        private const val PROD_IOS_KEY = "rsk_PROD_NATIVE_IOS"
+        private const val UAT_IOS_VALUE = "uat-ios"
+        private const val STAGE_IOS_VALUE = "stage-ios"
+        private const val PROD_IOS_VALUE = "prod-ios"
+    }
+
     private val decoder = LiveBrandConfigurationResponseDecoder()
 
     private val fullPayload =
         """
-        {"config":{
-            "rsk_UAT_NATIVE_IOS":"uat-ios",
-            "rsk_UAT_NATIVE_ANDROID":"uat-android",
-            "rsk_STAGE_NATIVE_IOS":"stage-ios",
-            "rsk_STAGE_NATIVE_ANDROID":"stage-android",
-            "rsk_PROD_NATIVE_IOS":"prod-ios",
-            "rsk_PROD_NATIVE_ANDROID":"prod-android"
+        {"$CONFIG_KEY":{
+            "$UAT_IOS_KEY":"$UAT_IOS_VALUE",
+            "$UAT_ANDROID_KEY":"$UAT_ANDROID_VALUE",
+            "$STAGE_IOS_KEY":"$STAGE_IOS_VALUE",
+            "$STAGE_ANDROID_KEY":"$STAGE_ANDROID_VALUE",
+            "$PROD_IOS_KEY":"$PROD_IOS_VALUE",
+            "$PROD_ANDROID_KEY":"$PROD_ANDROID_VALUE"
         }}
         """.trimIndent()
 
@@ -35,14 +51,14 @@ class LiveBrandConfigurationResponseDecoderTest {
     fun decodesAndroidKeysForEachEnvironment() {
         val configuration = decoder.decode(fullPayload)
 
-        assertEquals("uat-android", configuration.uatRecaptchaSiteKey)
-        assertEquals("stage-android", configuration.stageRecaptchaSiteKey)
-        assertEquals("prod-android", configuration.productionRecaptchaSiteKey)
+        assertEquals(UAT_ANDROID_VALUE, configuration.uatRecaptchaSiteKey)
+        assertEquals(STAGE_ANDROID_VALUE, configuration.stageRecaptchaSiteKey)
+        assertEquals(PROD_ANDROID_VALUE, configuration.productionRecaptchaSiteKey)
     }
 
     @Test
     fun missingKeysDecodeAsEmptyStrings() {
-        val configuration = decoder.decode("""{"config":{}}""")
+        val configuration = decoder.decode("""{"$CONFIG_KEY":{}}""")
 
         assertEquals("", configuration.uatRecaptchaSiteKey)
         assertEquals("", configuration.stageRecaptchaSiteKey)
@@ -52,7 +68,7 @@ class LiveBrandConfigurationResponseDecoderTest {
     @Test
     fun ignoresIOSKeys() {
         val configuration = decoder.decode(
-            """{"config":{"rsk_UAT_NATIVE_IOS":"uat-ios","rsk_PROD_NATIVE_IOS":"prod-ios"}}""",
+            """{"$CONFIG_KEY":{"rsk_UAT_NATIVE_IOS":"uat-ios","rsk_PROD_NATIVE_IOS":"prod-ios"}}""",
         )
 
         assertEquals("", configuration.uatRecaptchaSiteKey)
@@ -62,7 +78,7 @@ class LiveBrandConfigurationResponseDecoderTest {
     @Test
     fun explicitNullKeysDecodeAsEmptyStrings() {
         val configuration = decoder.decode(
-            """{"config":{"rsk_UAT_NATIVE_ANDROID":null,"rsk_STAGE_NATIVE_ANDROID":null,"rsk_PROD_NATIVE_ANDROID":null}}""",
+            """{"$CONFIG_KEY":{"$UAT_ANDROID_KEY":null,"$STAGE_ANDROID_KEY":null,"$PROD_ANDROID_KEY":null}}""",
         )
 
         assertEquals("", configuration.uatRecaptchaSiteKey)
@@ -74,7 +90,7 @@ class LiveBrandConfigurationResponseDecoderTest {
     fun partialPayloadWithAllSwiftKeysDecodes() {
         val configuration = decoder.decode(
             """
-            {"config":{
+            {"$CONFIG_KEY":{
                 "AEMContent":"<p>content</p>",
                 "OVERRIDE_KEY":"override",
                 "clientName":"client",
@@ -84,14 +100,14 @@ class LiveBrandConfigurationResponseDecoderTest {
                 "recaptchaSiteKeyQA":"qa-key",
                 "recaptchaSiteKeyPROD":"prod-key",
                 "recaptchaEnabledPROD":"true",
-                "rsk_STAGE_NATIVE_ANDROID":"stage-android",
+                "$STAGE_ANDROID_KEY":"$STAGE_ANDROID_VALUE",
                 "test":"value"
             }}
             """.trimIndent(),
         )
 
         assertEquals("", configuration.uatRecaptchaSiteKey)
-        assertEquals("stage-android", configuration.stageRecaptchaSiteKey)
+        assertEquals(STAGE_ANDROID_VALUE, configuration.stageRecaptchaSiteKey)
         assertEquals("", configuration.productionRecaptchaSiteKey)
     }
 
