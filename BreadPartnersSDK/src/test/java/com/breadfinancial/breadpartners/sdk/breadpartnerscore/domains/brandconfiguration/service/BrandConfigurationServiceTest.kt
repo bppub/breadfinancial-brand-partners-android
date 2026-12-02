@@ -25,7 +25,6 @@ import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
-import org.junit.Assert.fail
 import org.junit.Test
 import java.io.IOException
 import java.net.URL
