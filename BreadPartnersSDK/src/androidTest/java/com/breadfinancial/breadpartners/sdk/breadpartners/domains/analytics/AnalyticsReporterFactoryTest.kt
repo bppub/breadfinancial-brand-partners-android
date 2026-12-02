@@ -43,78 +43,82 @@ class AnalyticsReporterFactoryTest {
     }
 
     @Test
-    fun reportersUseTheirOwnHTTPClients() = runBlocking {
-        val viewClient = RecordingHTTPClient()
-        val clickClient = RecordingHTTPClient()
-        val viewReporter = factory.makeReporter(viewClient)
-        val clickReporter = factory.makeReporter(clickClient)
+    fun reportersUseTheirOwnHTTPClients() =
+        runBlocking {
+            val viewClient = RecordingHTTPClient()
+            val clickClient = RecordingHTTPClient()
+            val viewReporter = factory.makeReporter(viewClient)
+            val clickReporter = factory.makeReporter(clickClient)
 
-        viewReporter.send(AnalyticsEvent.VIEW_PLACEMENT, response)
+            viewReporter.send(AnalyticsEvent.VIEW_PLACEMENT, response)
 
-        assertEquals(1, viewClient.requests.size)
-        assertEquals(0, clickClient.requests.size)
+            assertEquals(1, viewClient.requests.size)
+            assertEquals(0, clickClient.requests.size)
 
-        clickReporter.send(AnalyticsEvent.CLICK_PLACEMENT, response)
+            clickReporter.send(AnalyticsEvent.CLICK_PLACEMENT, response)
 
-        assertEquals(1, viewClient.requests.size)
-        assertEquals(1, clickClient.requests.size)
-    }
-
-    @Test
-    fun failedReportDoesNotPreventAnotherReporterFromSending() = runBlocking {
-        val failingClient = RecordingHTTPClient(error = IOException("analytics-test"))
-        val succeedingClient = RecordingHTTPClient()
-        val failingReporter = factory.makeReporter(failingClient)
-        val succeedingReporter = factory.makeReporter(succeedingClient)
-
-        failingReporter.send(AnalyticsEvent.VIEW_PLACEMENT, response)
-        succeedingReporter.send(AnalyticsEvent.CLICK_PLACEMENT, response)
-
-        assertEquals(1, failingClient.requests.size)
-        assertEquals(1, succeedingClient.requests.size)
-        assertEquals("click-placement", payload(succeedingClient).name)
-    }
-
-    @Test
-    fun send_usesExpectedEndpointAndEventName() = runBlocking {
-        val cases = listOf(
-            Triple(AnalyticsEvent.VIEW_PLACEMENT, APIEndpoint.ViewPlacement, "view-placement"),
-            Triple(AnalyticsEvent.CLICK_PLACEMENT, APIEndpoint.ClickPlacement, "click-placement"),
-        )
-
-        cases.forEach { (event, endpoint, expectedName) ->
-            val client = RecordingHTTPClient()
-
-            factory.makeReporter(client).send(event, response)
-
-            assertEquals(1, client.requests.size)
-            assertEquals(endpoints.url(endpoint), client.requests.first().url)
-            assertEquals(expectedName, payload(client).name)
+            assertEquals(1, viewClient.requests.size)
+            assertEquals(1, clickClient.requests.size)
         }
-    }
 
     @Test
-    fun send_preservesTimestampDeviceContextAndPlaceholderValues() = runBlocking {
-        val cases = listOf(AnalyticsEvent.VIEW_PLACEMENT, AnalyticsEvent.CLICK_PLACEMENT)
+    fun failedReportDoesNotPreventAnotherReporterFromSending() =
+        runBlocking {
+            val failingClient = RecordingHTTPClient(error = IOException("analytics-test"))
+            val succeedingClient = RecordingHTTPClient()
+            val failingReporter = factory.makeReporter(failingClient)
+            val succeedingReporter = factory.makeReporter(succeedingClient)
 
-        cases.forEach { event ->
-            val client = RecordingHTTPClient()
-            val reporter = factory.makeReporter(client)
-            val expectedUserAgent = DeviceInformationProvider.userAgent
-            val earliestTimestamp = TimestampUtils.formattedUTCTimestamp(Date())
+            failingReporter.send(AnalyticsEvent.VIEW_PLACEMENT, response)
+            succeedingReporter.send(AnalyticsEvent.CLICK_PLACEMENT, response)
 
-            reporter.send(event, response)
-
-            val latestTimestamp = TimestampUtils.formattedUTCTimestamp(Date())
-            val context = requireNotNull(payload(client).context)
-            val timestamp = requireNotNull(context.timestamp)
-            assertTrue(timestamp >= earliestTimestamp)
-            assertTrue(timestamp <= latestTimestamp)
-            assertEquals(expectedUserAgent, context.browserCtx?.userAgent)
-            assertEquals("", context.apiKey)
-            assertEquals("ToDO", context.trackingInfo?.sessionTrackingId)
+            assertEquals(1, failingClient.requests.size)
+            assertEquals(1, succeedingClient.requests.size)
+            assertEquals("click-placement", payload(succeedingClient).name)
         }
-    }
+
+    @Test
+    fun send_usesExpectedEndpointAndEventName() =
+        runBlocking {
+            val cases = listOf(
+                Triple(AnalyticsEvent.VIEW_PLACEMENT, APIEndpoint.ViewPlacement, "view-placement"),
+                Triple(AnalyticsEvent.CLICK_PLACEMENT, APIEndpoint.ClickPlacement, "click-placement"),
+            )
+
+            cases.forEach { (event, endpoint, expectedName) ->
+                val client = RecordingHTTPClient()
+
+                factory.makeReporter(client).send(event, response)
+
+                assertEquals(1, client.requests.size)
+                assertEquals(endpoints.url(endpoint), client.requests.first().url)
+                assertEquals(expectedName, payload(client).name)
+            }
+        }
+
+    @Test
+    fun send_preservesTimestampDeviceContextAndPlaceholderValues() =
+        runBlocking {
+            val cases = listOf(AnalyticsEvent.VIEW_PLACEMENT, AnalyticsEvent.CLICK_PLACEMENT)
+
+            cases.forEach { event ->
+                val client = RecordingHTTPClient()
+                val reporter = factory.makeReporter(client)
+                val expectedUserAgent = DeviceInformationProvider.userAgent
+                val earliestTimestamp = TimestampUtils.formattedUTCTimestamp(Date())
+
+                reporter.send(event, response)
+
+                val latestTimestamp = TimestampUtils.formattedUTCTimestamp(Date())
+                val context = requireNotNull(payload(client).context)
+                val timestamp = requireNotNull(context.timestamp)
+                assertTrue(timestamp >= earliestTimestamp)
+                assertTrue(timestamp <= latestTimestamp)
+                assertEquals(expectedUserAgent, context.browserCtx?.userAgent)
+                assertEquals("", context.apiKey)
+                assertEquals("ToDO", context.trackingInfo?.sessionTrackingId)
+            }
+        }
 
     private fun payload(client: RecordingHTTPClient): AnalyticsModels.Payload {
         val body = requireNotNull(client.requests.first().body)
@@ -136,7 +140,3 @@ class AnalyticsReporterFactoryTest {
         }
     }
 }
-
-
-
-

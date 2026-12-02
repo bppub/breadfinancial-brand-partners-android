@@ -32,7 +32,5 @@ internal class LiveAnalyticsReporterFactory(
 ) : AnalyticsReporterFactory {
     private val service = AnalyticsService(endpointProvider)
 
-    override fun makeReporter(httpClient: HTTPClient): AnalyticsReporting =
-        LiveAnalyticsReporter(service, httpClient)
+    override fun makeReporter(httpClient: HTTPClient): AnalyticsReporting = LiveAnalyticsReporter(service, httpClient)
 }
-
