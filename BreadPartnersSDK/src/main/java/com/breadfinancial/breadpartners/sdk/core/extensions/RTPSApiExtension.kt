@@ -52,7 +52,7 @@ import kotlinx.coroutines.launch
 private suspend fun BreadPartnersSDK.executeSecurityCheck(merchantConfiguration: MerchantConfiguration): String {
     var reCaptchaToken = ""
 
-    val siteKey = brandConfiguration?.config?.getRecaptchaKey(
+    val siteKey = brandConfiguration?.recaptchaSiteKey(
         merchantConfiguration.env ?: BreadPartnersEnvironment.PROD,
     )
     RecaptchaManager.init(Logger).executeReCaptcha(
