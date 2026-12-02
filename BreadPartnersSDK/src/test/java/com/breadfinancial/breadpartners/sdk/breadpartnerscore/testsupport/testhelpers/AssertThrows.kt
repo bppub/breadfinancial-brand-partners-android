@@ -25,4 +25,3 @@ fun assertThrows(block: () -> Unit) {
     }
     fail("Expected an exception to be thrown")
 }
-
