@@ -10,7 +10,7 @@
 //  © 2026 Bread Financial
 //------------------------------------------------------------------------------
 
-package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.extensions
+package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.mapping
 
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersAddress
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersBuyer

@@ -12,6 +12,7 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.extensions
 
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.mapping.updateMerchantConfiguration
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersAddress
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersBuyer
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
