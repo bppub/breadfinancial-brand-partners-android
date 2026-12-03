@@ -36,7 +36,7 @@ class AnalyticsReporterFactoryTest {
     private val factory = LiveAnalyticsReporterFactory(endpoints)
 
     @Test
-    fun makeReporter_createsLiveAnalyticsReporter() {
+    fun createsLiveAnalyticsReporter() {
         val reporter = factory.makeReporter(RecordingHTTPClient())
 
         assertTrue(reporter is LiveAnalyticsReporter)
@@ -78,7 +78,7 @@ class AnalyticsReporterFactoryTest {
         }
 
     @Test
-    fun send_usesExpectedEndpointAndEventName() =
+    fun sendsExpectedEventNameToInjectedEndpoint() =
         runBlocking {
             val cases = listOf(
                 Triple(AnalyticsEvent.VIEW_PLACEMENT, APIEndpoint.ViewPlacement, "view-placement"),
@@ -97,7 +97,7 @@ class AnalyticsReporterFactoryTest {
         }
 
     @Test
-    fun send_preservesTimestampDeviceContextAndPlaceholderValues() =
+    fun preservesTimestampDeviceContextAndPlaceholderValues() =
         runBlocking {
             val cases = listOf(AnalyticsEvent.VIEW_PLACEMENT, AnalyticsEvent.CLICK_PLACEMENT)
 

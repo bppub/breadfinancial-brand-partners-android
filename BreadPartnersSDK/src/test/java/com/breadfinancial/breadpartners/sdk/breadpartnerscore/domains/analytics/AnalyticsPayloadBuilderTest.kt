@@ -25,7 +25,7 @@ class AnalyticsPayloadBuilderTest {
     private val builder = AnalyticsPayloadBuilder()
 
     @Test
-    fun build_mapsFirstPlacementAndContent() {
+    fun selectsFirstPlacementAndFirstContentIndependentlyAndPreservesMetadata() {
         val response = PlacementsResponse(
             placements = listOf(
                 PlacementsModel(
@@ -75,7 +75,7 @@ class AnalyticsPayloadBuilderTest {
     }
 
     @Test
-    fun build_withEmptyResponse_leavesPlacementFieldsNull() {
+    fun absentResponseFieldsRetainEmptyObjectsNullLocationAndPlaceholders() {
         val payload = builder.build(
             name = "click-placement",
             placementResponse = PlacementsResponse(),

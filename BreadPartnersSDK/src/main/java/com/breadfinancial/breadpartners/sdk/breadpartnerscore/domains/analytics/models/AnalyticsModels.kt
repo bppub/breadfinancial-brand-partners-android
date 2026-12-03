@@ -15,7 +15,7 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.analytics
 import com.breadfinancial.breadpartners.sdk.networking.models.MetadataModel
 
 /**
- * Platform-independent analytics payload models, mirroring the iOS `Analytics` namespace.
+ * Platform-independent analytics payload models.
  */
 internal object AnalyticsModels {
     data class PlacementContent(

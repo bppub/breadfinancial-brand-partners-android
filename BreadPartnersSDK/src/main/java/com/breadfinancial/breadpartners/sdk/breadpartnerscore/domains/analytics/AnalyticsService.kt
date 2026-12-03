@@ -20,13 +20,11 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpcli
 import com.breadfinancial.breadpartners.sdk.networking.models.PlacementsResponse
 import com.breadfinancial.breadpartners.sdk.utilities.Constants
 import com.google.gson.Gson
-import kotlinx.coroutines.CancellationException
 
 /**
  * Sends analytics events for placements.
  *
- * Errors are ignored, matching the iOS service. Cancellation is rethrown so
- * coroutine cancellation still propagates.
+ * Errors are ignored, since analytics is fire-and-forget.
  */
 internal class AnalyticsService(
     private val endpointProvider: APIEndpointProviding,
@@ -66,8 +64,6 @@ internal class AnalyticsService(
                     body = Gson().toJson(payload).toByteArray(),
                 ),
             )
-        } catch (e: CancellationException) {
-            throw e
         } catch (e: Exception) {
             // Analytics is fire-and-forget; transport and encoding errors are ignored.
         }

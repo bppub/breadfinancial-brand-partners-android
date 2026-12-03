@@ -32,7 +32,7 @@ class AnalyticsServiceTest {
     }
 
     @Test
-    fun send_postsOptionsRequestWithHeadersAndBody() {
+    fun sendsExpectedEventToInjectedEndpointWithLegacyMethodHeadersAndPayload() {
         val httpClient = HTTPClientSpy(listOf(HTTPClientSpy.Outcome.Success("")))
         val service = AnalyticsService(endpointProvider)
 
@@ -87,7 +87,7 @@ class AnalyticsServiceTest {
     }
 
     @Test
-    fun send_ignoresTransportErrors() {
+    fun swallowsNonNSErrorTransportFailure() {
         val httpClient = HTTPClientSpy(listOf(HTTPClientSpy.Outcome.Failure(IOException("network down"))))
         val service = AnalyticsService(endpointProvider)
 
