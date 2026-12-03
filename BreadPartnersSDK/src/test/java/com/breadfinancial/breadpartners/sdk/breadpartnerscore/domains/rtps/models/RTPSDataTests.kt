@@ -10,8 +10,11 @@
 //  © 2026 Bread Financial
 //------------------------------------------------------------------------------
 
-package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
+package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models
 
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersFinancingType
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersLocationType
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.Order
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
@@ -143,3 +146,4 @@ class RTPSDataTests {
         }
     }
 }
+

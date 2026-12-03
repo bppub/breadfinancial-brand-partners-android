@@ -10,7 +10,11 @@
 //  © 2026 Bread Financial
 //------------------------------------------------------------------------------
 
-package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
+package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models
+
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersFinancingType
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersLocationType
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.Order
 
 /**
  * Represents data for an RTPS call.
@@ -48,3 +52,4 @@ internal enum class BreadPartnersMockOptions(
     NEW_OFFER("newOffer"),
     ERROR("error"),
 }
+

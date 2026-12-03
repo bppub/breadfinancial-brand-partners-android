@@ -10,7 +10,7 @@
 //  © 2026 Bread Financial
 //------------------------------------------------------------------------------
 
-package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
+package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models
 
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.CoreDefaults
 
@@ -50,3 +50,4 @@ internal data class RTPSRequest(
         val enhancedPresentment: Boolean? = null,
     )
 }
+

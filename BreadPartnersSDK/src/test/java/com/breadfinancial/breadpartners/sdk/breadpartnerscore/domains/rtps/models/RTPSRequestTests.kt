@@ -10,7 +10,7 @@
 //  © 2026 Bread Financial
 //------------------------------------------------------------------------------
 
-package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
+package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -41,3 +41,4 @@ class RTPSRequestTests {
         assertEquals(true, request.overrideConfig?.enhancedPresentment)
     }
 }
+

@@ -10,7 +10,7 @@
 //  © 2026 Bread Financial
 //------------------------------------------------------------------------------
 
-package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
+package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models
 
 /**
  * Result of an RTPS check, derived from the API return code.
