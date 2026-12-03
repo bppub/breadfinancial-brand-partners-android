@@ -19,7 +19,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantCon
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.CoreDefaults
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.takeIfNotEmpty
 
-
 internal class RTPSRequestBuilder : RTPSRequestBuilding {
     override fun build(
         merchantConfiguration: MerchantConfiguration,
