@@ -15,7 +15,6 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.prot
 /**
  * Executes a reCAPTCHA challenge and returns the resulting token.
  *
- * Mirrors the Swift `RecaptchaProviding` protocol in BreadPartnersCore.
  * An empty token means no reCAPTCHA client was available.
  */
 internal interface RecaptchaProviding {

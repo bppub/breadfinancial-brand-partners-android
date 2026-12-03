@@ -14,8 +14,6 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
 
 /**
  * Configuration for defining placement options in BreadPartners.
- *
- * Mirrors the Swift `PlacementData` model in BreadPartnersCore.
  */
 internal data class PlacementData(
     var financingType: BreadPartnersFinancingType? = null,

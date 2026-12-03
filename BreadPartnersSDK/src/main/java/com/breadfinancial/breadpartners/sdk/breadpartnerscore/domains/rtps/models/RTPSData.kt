@@ -16,11 +16,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartne
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersLocationType
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.Order
 
-/**
- * Represents data for an RTPS call.
- *
- * Mirrors the Swift `RTPSData` model in BreadPartnersCore.
- */
 internal data class RTPSData(
     var financingType: BreadPartnersFinancingType? = null,
     var order: Order? = null,
@@ -36,9 +31,6 @@ internal data class RTPSData(
     var mockResponse: BreadPartnersMockOptions? = null,
 )
 
-/**
- * Enum representing mock options for supporting testing and mock configurations.
- */
 internal enum class BreadPartnersMockOptions(
     val value: String,
 ) {

@@ -15,8 +15,7 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.serv
 /**
  * Typed failures returned by the RTPS service so the core does not depend on SDK error strings or events.
  *
- * Mirrors the Swift `RTPSServiceFailure` in BreadPartnersCore. Deviation: Swift's `NSError` is
- * represented as a Kotlin [Throwable].
+ * Deviation: Swift's `NSError` is represented as a Kotlin [Throwable].
  */
 internal sealed interface RTPSServiceFailure {
     /** Buyer information required for a prescreen is missing or incomplete. */

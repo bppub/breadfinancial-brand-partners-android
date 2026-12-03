@@ -14,8 +14,6 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.prot
 
 /**
  * Decodes RTPS response payloads into typed models.
- *
- * Mirrors the Swift `RTPSResponseDecoding` protocol in BreadPartnersCore.
  */
 internal interface RTPSResponseDecoding {
     /**

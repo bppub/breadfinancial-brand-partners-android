@@ -14,8 +14,6 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.mode
 
 /**
  * Result of an RTPS check, derived from the API return code.
- *
- * Mirrors the Swift `RTPSResult` enum in BreadPartnersCore.
  */
 internal enum class RTPSResult {
     /** Account found from virtual lookup. */

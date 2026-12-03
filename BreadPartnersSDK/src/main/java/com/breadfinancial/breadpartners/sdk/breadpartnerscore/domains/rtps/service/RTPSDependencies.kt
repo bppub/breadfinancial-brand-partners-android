@@ -18,8 +18,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.proto
 
 /**
  * Collaborators injected into the RTPS service.
- *
- * Mirrors the Swift `RTPSDependencies` in BreadPartnersCore.
  */
 internal data class RTPSDependencies(
     val recaptcha: RecaptchaProviding,

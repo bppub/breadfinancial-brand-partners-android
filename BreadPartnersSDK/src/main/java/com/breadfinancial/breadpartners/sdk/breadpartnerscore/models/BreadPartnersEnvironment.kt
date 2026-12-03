@@ -15,8 +15,6 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
 /**
  * Represents the different environments the SDK can operate in.
  *
- * Mirrors the Swift `BreadPartnersEnvironment` raw-value enum in BreadPartnersCore.
- *
  * - `STAGE`: Use this environment for testing and development.
  * - `PROD`: Use this environment for production (default).
  */

@@ -16,8 +16,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantCon
 
 /**
  * Validates that a MerchantConfiguration contains the data required for an RTPS prescreen.
- *
- * Mirrors the Swift `RTPSPrescreenValidator` in BreadPartnersCore.
  */
 internal object RTPSPrescreenValidator {
     /**

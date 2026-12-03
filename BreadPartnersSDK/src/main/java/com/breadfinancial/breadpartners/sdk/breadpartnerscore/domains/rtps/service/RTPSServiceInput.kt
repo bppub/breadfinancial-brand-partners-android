@@ -22,8 +22,6 @@ import java.net.URL
  *
  * Endpoints and the reCAPTCHA site key are resolved by the SDK target so the core stays platform-neutral.
  *
- * Mirrors the Swift `RTPSServiceInput` in BreadPartnersCore.
- *
  * @property log Caller-supplied sink; the SDK logger already gates on its own logging flag.
  */
 internal class RTPSServiceInput(

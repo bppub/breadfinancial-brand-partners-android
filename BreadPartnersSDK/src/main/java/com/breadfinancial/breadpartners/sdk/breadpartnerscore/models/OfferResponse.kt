@@ -14,8 +14,6 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
 
 /**
  * Represents the possible offer response values sent by the WebView.
- *
- * Mirrors the Swift `OfferResponse` raw-value enum in BreadPartnersCore.
  */
 internal enum class OfferResponse(
     val value: String,

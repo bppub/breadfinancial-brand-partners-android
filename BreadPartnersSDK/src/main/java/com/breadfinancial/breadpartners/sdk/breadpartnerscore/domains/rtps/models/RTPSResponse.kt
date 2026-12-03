@@ -12,11 +12,6 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models
 
-/**
- * Represents the response from an RTPS call.
- *
- * Mirrors the Swift `RTPSResponse` model in BreadPartnersCore.
- */
 internal data class RTPSResponse(
     val returnCode: String? = null,
     val prescreenId: Long? = null,

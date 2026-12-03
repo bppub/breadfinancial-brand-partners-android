@@ -18,8 +18,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantCon
 
 /**
  * Builds the RTPS request for a placement.
- *
- * Mirrors the Swift `RTPSRequestBuilding` protocol in BreadPartnersCore.
  */
 internal interface RTPSRequestBuilding {
     fun build(

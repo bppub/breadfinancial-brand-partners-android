@@ -14,12 +14,6 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.mode
 
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.CoreDefaults
 
-/**
- * Represents the request model for an RTPS call.
- *
- * Mirrors the Swift `RTPSRequest` model in BreadPartnersCore. The platform is
- * sent as an HTTP header on Android, so it is not a field here.
- */
 internal data class RTPSRequest(
     val urlPath: String? = null,
     val firstName: String? = null,

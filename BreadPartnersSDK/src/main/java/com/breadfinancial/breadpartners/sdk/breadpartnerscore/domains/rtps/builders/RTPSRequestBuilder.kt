@@ -19,11 +19,7 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantCon
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.CoreDefaults
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.takeIfNotEmpty
 
-/**
- * Builds an [RTPSRequest] for the RTPS flow.
- *
- * Mirrors the Swift `RTPSRequestBuilder` struct in BreadPartnersCore.
- */
+
 internal class RTPSRequestBuilder : RTPSRequestBuilding {
     override fun build(
         merchantConfiguration: MerchantConfiguration,

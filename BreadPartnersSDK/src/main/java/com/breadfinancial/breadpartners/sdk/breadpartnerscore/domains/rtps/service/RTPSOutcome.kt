@@ -18,8 +18,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.model
  * The result of a single RTPS workflow execution.
  *
  * Callers own presentation and event translation; the service only reports what happened.
- *
- * Mirrors the Swift `RTPSOutcome` in BreadPartnersCore.
  */
 internal sealed interface RTPSOutcome {
     /** Batch prescreen: skip the RTPS call and fetch placement data directly. */
