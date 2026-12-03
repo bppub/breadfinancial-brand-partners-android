@@ -182,4 +182,3 @@ internal enum class ItemFulfillmentType(
  * Set of ineligible item categories for BNPL.
  */
 internal val INELIGIBLE_ITEM_CATEGORIES = setOf("non-leasable", "nonleasable")
-

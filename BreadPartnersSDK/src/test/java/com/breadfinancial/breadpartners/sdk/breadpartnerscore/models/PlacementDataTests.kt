@@ -252,4 +252,3 @@ class PlacementDataTests {
         assertEquals(ItemFulfillmentType.DELIVERY, item.fulfillmentType)
     }
 }
-
