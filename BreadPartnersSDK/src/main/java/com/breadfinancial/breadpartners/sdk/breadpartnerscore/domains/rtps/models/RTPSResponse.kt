@@ -34,4 +34,3 @@ internal data class RTPSResponse(
     val errorMessage: String? = null,
     val errorCode: Int? = null,
 )
-

@@ -10,9 +10,8 @@
 //  © 2026 Bread Financial
 //------------------------------------------------------------------------------
 
-package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.extensions
+package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.mapping
 
-import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.mapping.updateMerchantConfiguration
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersAddress
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersBuyer
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
@@ -154,4 +153,3 @@ class RTPSResponseMappingTests {
         assertNull(result.buyer?.billingAddress)
     }
 }
-

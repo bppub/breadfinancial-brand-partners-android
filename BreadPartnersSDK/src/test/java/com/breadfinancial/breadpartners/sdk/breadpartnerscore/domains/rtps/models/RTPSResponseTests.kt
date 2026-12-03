@@ -53,4 +53,3 @@ class RTPSResponseTests {
         assertEquals(7, response.errorCode)
     }
 }
-
