@@ -12,6 +12,8 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartners
 
+import com.breadfinancial.breadpartners.sdk.breadpartners.domains.analytics.AnalyticsReporterFactory
+import com.breadfinancial.breadpartners.sdk.breadpartners.domains.analytics.LiveAnalyticsReporterFactory
 import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.networking.HTTPClientFactory
 import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.networking.LiveHTTPClientFactory
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.BrandConfigurationService
@@ -23,13 +25,15 @@ import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
 
 /**
  * Holds the SDK's injectable dependencies.
- * Includes the active [environment], networking-related dependencies, and the brand configuration service.
+ * Includes the active [environment], networking-related dependencies, the brand configuration service,
+ * and the analytics reporter factory.
  */
 internal class SDKDependencies(
     val environment: BreadPartnersEnvironment,
     val httpClientFactory: HTTPClientFactory,
     val endpointProvider: APIEndpointProviding,
     val brandConfigurationService: BrandConfigurationServicing,
+    val analyticsReporterFactory: AnalyticsReporterFactory,
 ) {
     companion object {
         /**
@@ -46,6 +50,7 @@ internal class SDKDependencies(
                         endpointProvider = endpointProvider,
                     ),
                 ),
+                analyticsReporterFactory = LiveAnalyticsReporterFactory(endpointProvider),
             )
         }
     }
