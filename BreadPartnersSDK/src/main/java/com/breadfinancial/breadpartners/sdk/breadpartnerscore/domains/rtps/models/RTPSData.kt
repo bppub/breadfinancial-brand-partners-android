@@ -52,4 +52,3 @@ internal enum class BreadPartnersMockOptions(
     NEW_OFFER("newOffer"),
     ERROR("error"),
 }
-

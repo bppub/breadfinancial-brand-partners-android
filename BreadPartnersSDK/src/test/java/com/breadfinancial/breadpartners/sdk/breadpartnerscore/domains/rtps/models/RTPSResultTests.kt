@@ -36,4 +36,3 @@ class RTPSResultTests {
         assertEquals(RTPSResult.NO_HIT, RTPSResult.fromReturnCode(""))
     }
 }
-

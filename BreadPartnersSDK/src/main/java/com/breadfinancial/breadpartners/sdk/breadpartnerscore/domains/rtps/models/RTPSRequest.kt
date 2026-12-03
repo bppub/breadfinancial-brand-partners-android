@@ -50,4 +50,3 @@ internal data class RTPSRequest(
         val enhancedPresentment: Boolean? = null,
     )
 }
-

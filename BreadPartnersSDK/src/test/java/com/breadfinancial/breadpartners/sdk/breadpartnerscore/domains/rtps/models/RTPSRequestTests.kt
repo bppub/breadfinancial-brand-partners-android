@@ -41,4 +41,3 @@ class RTPSRequestTests {
         assertEquals(true, request.overrideConfig?.enhancedPresentment)
     }
 }
-
