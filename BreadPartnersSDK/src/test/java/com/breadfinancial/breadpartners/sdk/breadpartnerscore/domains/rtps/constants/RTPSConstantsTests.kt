@@ -12,6 +12,7 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.constants
 
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.NetworkChallengeConstants
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -38,5 +39,12 @@ class RTPSConstantsTests {
             "Error: Prescreen requires customer information: firstname, lastname, and complete billing address must be provided in MerchantConfiguration.",
             RTPSConstants.prescreenRequiredFieldsError,
         )
+    }
+
+    @Test
+    fun preservesIncapsulaChallengeMetadata() {
+        assertEquals("IncapsulaChallenge", NetworkChallengeConstants.domain)
+        assertEquals("htmlContent", NetworkChallengeConstants.htmlContentKey)
+        assertEquals("url", NetworkChallengeConstants.urlKey)
     }
 }
