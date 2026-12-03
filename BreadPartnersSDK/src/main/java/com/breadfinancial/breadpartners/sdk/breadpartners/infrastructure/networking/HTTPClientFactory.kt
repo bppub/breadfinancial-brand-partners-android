@@ -12,6 +12,7 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.networking
 
+import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.logging.Logger
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPClient
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPDataLoading
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HttpURLConnectionDataLoader
@@ -20,7 +21,7 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpcli
  * Creates [HTTPClient] instances so callers do not depend on a concrete client.
  */
 internal interface HTTPClientFactory {
-    fun makeClient(): HTTPClient
+    fun makeClient(logger: Logger): HTTPClient
 }
 
 /**
@@ -30,5 +31,5 @@ internal interface HTTPClientFactory {
 internal class LiveHTTPClientFactory(
     val dataLoader: HTTPDataLoading = HttpURLConnectionDataLoader(),
 ) : HTTPClientFactory {
-    override fun makeClient(): HTTPClient = LiveHTTPClient(dataLoader)
+    override fun makeClient(logger: Logger): HTTPClient = LiveHTTPClient(dataLoader, logger)
 }

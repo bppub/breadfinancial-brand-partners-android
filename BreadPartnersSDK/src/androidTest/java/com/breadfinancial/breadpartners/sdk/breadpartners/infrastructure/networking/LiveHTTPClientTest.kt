@@ -14,19 +14,17 @@ package com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.networ
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.device.DeviceInformationProvider
+import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.logging.Logger
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPDataLoading
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPMethod
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPRequest
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPResponse
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
 import com.breadfinancial.breadpartners.sdk.utilities.Constants
-import com.breadfinancial.breadpartners.sdk.utilities.Logger
 import kotlinx.coroutines.runBlocking
-import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
-import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.net.URL
@@ -47,21 +45,6 @@ class LiveHTTPClientTest {
     private val url = URL("https://example.com/api")
     private val responseBody = "{\"ok\":true}"
 
-    private var originalLoggingEnabled = true
-    private var originalCallback: ((BreadPartnerEvent) -> Unit?)? = null
-
-    @Before
-    fun saveLoggerState() {
-        originalLoggingEnabled = Logger.loggingEnabled
-        originalCallback = Logger.callback
-    }
-
-    @After
-    fun restoreLoggerState() {
-        Logger.loggingEnabled = originalLoggingEnabled
-        Logger.callback = originalCallback
-    }
-
     private fun jsonSession() =
         HTTPDataLoadingSpy(
             HTTPResponse(
@@ -72,7 +55,10 @@ class LiveHTTPClientTest {
             ),
         )
 
-    private fun client(session: HTTPDataLoadingSpy) = LiveHTTPClient(session)
+    private fun client(
+        session: HTTPDataLoadingSpy,
+        logger: Logger = Logger(),
+    ) = LiveHTTPClient(session, logger = logger)
 
     private fun request(
         headers: Map<String, String> = emptyMap(),
@@ -121,12 +107,13 @@ class LiveHTTPClientTest {
     fun requestLogsRequestAndResponseWhenLoggingIsEnabled() {
         val session = jsonSession()
         val messages = mutableListOf<String>()
-        Logger.loggingEnabled = true
-        Logger.callback = { event ->
+        val logger = Logger()
+        logger.setLogging(true)
+        logger.setCallback { event ->
             if (event is BreadPartnerEvent.OnSDKEventLog) messages += event.log.toString()
         }
 
-        runBlocking { client(session).request(request()) }
+        runBlocking { client(session, logger).request(request()) }
 
         assertTrue(messages.any { it.contains("Request Details") })
         assertTrue(messages.any { it.contains("Response Details") })
