@@ -20,4 +20,3 @@ internal object NetworkChallengeConstants {
     const val htmlContentKey = "htmlContent"
     const val urlKey = "url"
 }
-
