@@ -29,7 +29,7 @@ internal data class RTPSRequest(
     val city: String? = null,
     val state: String? = null,
     val zip: String? = null,
-    var storeNumber: String = CoreDefaults.defaultStoreNumber,
+    var storeNumber: String = CoreDefaults.DEFAULT_STORE_NUMBER,
     val location: String? = null,
     val channel: String? = null,
     val subchannel: String? = null,
@@ -43,7 +43,7 @@ internal data class RTPSRequest(
     val alternativePhone: String? = null,
 ) {
     init {
-        if (storeNumber.isEmpty()) storeNumber = CoreDefaults.defaultStoreNumber
+        if (storeNumber.isEmpty()) storeNumber = CoreDefaults.DEFAULT_STORE_NUMBER
     }
 
     data class OverrideConfig(

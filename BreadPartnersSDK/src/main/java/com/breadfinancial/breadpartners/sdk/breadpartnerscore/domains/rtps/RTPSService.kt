@@ -27,14 +27,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpcli
 import com.google.gson.Gson
 import kotlinx.coroutines.CancellationException
 
-/**
- * Owns the RTPS workflow: flow selection, validation, token acquisition, request/response handling.
- *
- * Creates no UI and performs no event translation.
- *
- * Mirrors the Swift `RTPSService` in BreadPartnersCore.
- * Deviation: cancellation is rethrown instead of being mapped to a failure outcome.
- */
 internal class RTPSService(
     private val dependencies: RTPSDependencies,
 ) {
@@ -69,8 +61,8 @@ internal class RTPSService(
                     url = if (isPrescreen) input.prescreenURL else input.virtualLookupURL,
                     method = HTTPMethod.POST,
                     headers = mapOf(
-                        RTPSRequestHeaders.clientKey to input.integrationKey,
-                        RTPSRequestHeaders.requestedWith to RTPSRequestHeaders.xmlHttpRequest,
+                        RTPSRequestHeaders.CLIENT_KEY to input.integrationKey,
+                        RTPSRequestHeaders.REQUESTED_WITH to RTPSRequestHeaders.XML_HTTP_REQUEST,
                     ),
                     cookies = input.cookies,
                     body = Gson().toJson(request).toByteArray(),
@@ -108,18 +100,12 @@ internal class RTPSService(
 
         return dependencies.recaptcha.execute(
             siteKey = input.siteKey,
-            action = RTPSRecaptcha.action,
-            timeout = RTPSRecaptcha.timeout,
+            action = RTPSRecaptcha.ACTION,
+            timeout = RTPSRecaptcha.TIMEOUT,
             debug = input.isLoggingEnabled,
         )
     }
 
-    /**
-     * Mirrors the Swift `mapErrorToOutcome(for:)`: challenge errors become [RTPSOutcome.Challenge],
-     * other errors become failures.
-     */
-
-    /** Matches the Swift enum case name used in the log, e.g. `approved` or `accountFound`. */
     private fun logName(result: RTPSResult): String =
         when (result) {
             RTPSResult.ACCOUNT_FOUND -> "accountFound"
@@ -129,10 +115,6 @@ internal class RTPSService(
             RTPSResult.ACKNOWLEDGE -> "acknowledge"
         }
 
-    /**
-     * Mirrors the Swift `mapErrorToOutcome(for:)`: challenge errors become [RTPSOutcome.Challenge],
-     * other errors become failures.
-     */
     private fun mapErrorToOutcome(error: Exception): RTPSOutcome {
         if (error is SecurityChallengeException) {
             return RTPSOutcome.Challenge(htmlContent = error.htmlContent, originalURL = error.url)

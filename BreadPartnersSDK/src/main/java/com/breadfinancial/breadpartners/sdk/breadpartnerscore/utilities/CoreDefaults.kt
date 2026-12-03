@@ -16,5 +16,5 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities
  * Platform-independent default values shared across the SDK core layer.
  */
 internal object CoreDefaults {
-    const val defaultStoreNumber = "8883"
+    const val DEFAULT_STORE_NUMBER = "8883"
 }

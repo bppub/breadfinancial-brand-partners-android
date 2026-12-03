@@ -22,7 +22,7 @@ data class MerchantConfiguration(
     var buyer: BreadPartnersBuyer? = null,
     var loyaltyID: String? = null,
     var campaignID: String? = null,
-    var storeNumber: String = CoreDefaults.defaultStoreNumber,
+    var storeNumber: String = CoreDefaults.DEFAULT_STORE_NUMBER,
     var departmentId: String? = null,
     var existingCardHolder: Boolean? = null,
     var cardholderTier: String? = null,
@@ -46,7 +46,7 @@ data class MerchantConfiguration(
     var custom: Map<String, Any>? = null,
 ) {
     init {
-        if (storeNumber.isEmpty()) storeNumber = CoreDefaults.defaultStoreNumber
+        if (storeNumber.isEmpty()) storeNumber = CoreDefaults.DEFAULT_STORE_NUMBER
     }
 
     enum class PaymentMode {

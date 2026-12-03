@@ -16,7 +16,7 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking
  * Metadata used to describe Incapsula bot-protection challenges.
  */
 internal object NetworkChallengeConstants {
-    const val domain = "IncapsulaChallenge"
-    const val htmlContentKey = "htmlContent"
-    const val urlKey = "url"
+    const val DOMAIN = "IncapsulaChallenge"
+    const val HTML_CONTENT_KEY = "htmlContent"
+    const val URL_KEY = "url"
 }

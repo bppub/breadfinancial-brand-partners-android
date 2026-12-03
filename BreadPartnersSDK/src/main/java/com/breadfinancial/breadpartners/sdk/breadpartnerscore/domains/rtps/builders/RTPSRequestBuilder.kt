@@ -42,7 +42,7 @@ internal class RTPSRequestBuilder : RTPSRequestBuilding {
                 city = buyer?.billingAddress?.locality.takeIfNotEmpty(),
                 state = buyer?.billingAddress?.region.takeIfNotEmpty(),
                 zip = buyer?.billingAddress?.postalCode.takeIfNotEmpty(),
-                storeNumber = merchantConfiguration.storeNumber.takeIfNotEmpty() ?: CoreDefaults.defaultStoreNumber,
+                storeNumber = merchantConfiguration.storeNumber.takeIfNotEmpty() ?: CoreDefaults.DEFAULT_STORE_NUMBER,
                 location = rtpsData.locationType?.value.takeIfNotEmpty(),
                 channel = merchantConfiguration.channel.takeIfNotEmpty(),
                 subchannel = merchantConfiguration.subchannel.takeIfNotEmpty(),

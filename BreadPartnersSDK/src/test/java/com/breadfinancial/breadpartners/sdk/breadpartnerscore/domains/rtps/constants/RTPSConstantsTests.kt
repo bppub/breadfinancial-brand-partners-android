@@ -19,16 +19,16 @@ import org.junit.Test
 class RTPSConstantsTests {
     @Test
     fun preservesRTPSRequestHeadersAndRecaptchaConfiguration() {
-        assertEquals("X-Client-Key", RTPSRequestHeaders.clientKey)
-        assertEquals("X-Requested-With", RTPSRequestHeaders.requestedWith)
-        assertEquals("XMLHttpRequest", RTPSRequestHeaders.xmlHttpRequest)
-        assertEquals("checkout", RTPSRecaptcha.action)
-        assertEquals(10000L, RTPSRecaptcha.timeout)
+        assertEquals("X-Client-Key", RTPSRequestHeaders.CLIENT_KEY)
+        assertEquals("X-Requested-With", RTPSRequestHeaders.REQUESTED_WITH)
+        assertEquals("XMLHttpRequest", RTPSRequestHeaders.XML_HTTP_REQUEST)
+        assertEquals("checkout", RTPSRecaptcha.ACTION)
+        assertEquals(10000L, RTPSRecaptcha.TIMEOUT)
     }
 
     @Test
     fun formatsRTPSApiErrors() {
-        assertEquals("Error:", RTPSConstants.error)
+        assertEquals("Error:", RTPSConstants.ERROR)
         assertEquals("Error: request failed", RTPSConstants.apiError(message = "request failed"))
         assertEquals("Error: decoding failed", RTPSConstants.catchError(message = "decoding failed"))
     }
@@ -37,14 +37,14 @@ class RTPSConstantsTests {
     fun preservesPrescreenRequiredFieldsError() {
         assertEquals(
             "Error: Prescreen requires customer information: firstname, lastname, and complete billing address must be provided in MerchantConfiguration.",
-            RTPSConstants.prescreenRequiredFieldsError,
+            RTPSConstants.PRESCREEN_REQUIRED_FIELDS_ERROR,
         )
     }
 
     @Test
     fun preservesIncapsulaChallengeMetadata() {
-        assertEquals("IncapsulaChallenge", NetworkChallengeConstants.domain)
-        assertEquals("htmlContent", NetworkChallengeConstants.htmlContentKey)
-        assertEquals("url", NetworkChallengeConstants.urlKey)
+        assertEquals("IncapsulaChallenge", NetworkChallengeConstants.DOMAIN)
+        assertEquals("htmlContent", NetworkChallengeConstants.HTML_CONTENT_KEY)
+        assertEquals("url", NetworkChallengeConstants.URL_KEY)
     }
 }
