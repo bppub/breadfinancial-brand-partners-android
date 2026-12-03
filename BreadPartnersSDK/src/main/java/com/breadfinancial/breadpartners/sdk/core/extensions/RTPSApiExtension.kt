@@ -272,21 +272,21 @@ fun BreadPartnersSDK.fetchRTPSData(
 ) {
     val apiUrl = dependencies.endpointProvider.url(APIEndpoint.GeneratePlacements)
 
-    val webUrl: String? = if (placementsConfiguration.rtpsData?.customerAcceptedOffer == true) {
+    val webUrl: String = if (placementsConfiguration.rtpsData?.customerAcceptedOffer == true) {
         WebURLBuilder.buildBPSWebURL(
             endpointURL = dependencies.endpointProvider.url(APIEndpoint.BpsWebUrl),
             integrationKey = integrationKey,
             rtpsData = placementsConfiguration.rtpsData,
             placementData = placementsConfiguration.placementData,
             merchantConfiguration = merchantConfiguration,
-        )?.toString()
+        ).toString()
     } else {
         WebURLBuilder.buildRTPSWebURL(
             endpointURL = dependencies.endpointProvider.url(APIEndpoint.RtpsWebUrl("offer")),
             integrationKey = integrationKey,
             rtpsData = placementsConfiguration.rtpsData,
             merchantConfiguration = merchantConfiguration,
-        )?.toString()
+        ).toString()
     }
 
     val placementRequest = PlacementRequest(

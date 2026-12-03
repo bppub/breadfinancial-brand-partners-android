@@ -27,14 +27,15 @@ internal object WebURLBuilder {
     /**
      * Builds the RTPS web URL.
      *
-     * @return The built URL, or null if the URL could not be constructed.
+     * @return The built URL.
+     * @throws IllegalStateException if the URL could not be constructed.
      */
     fun buildRTPSWebURL(
         endpointURL: URL,
         integrationKey: String,
         rtpsData: RTPSData?,
         merchantConfiguration: MerchantConfiguration,
-    ): URL? {
+    ): URL {
         val mockResponseValue = rtpsData?.mockResponse?.value
         val buyer = merchantConfiguration.buyer
         val billingAddress = buyer?.billingAddress
@@ -69,7 +70,8 @@ internal object WebURLBuilder {
      * Builds the BPS (Batch Prescreen) web URL.
      * RTPS values take priority over placement and merchant values where both exist.
      *
-     * @return The built URL, or null if the URL could not be constructed.
+     * @return The built URL.
+     * @throws IllegalStateException if the URL could not be constructed.
      */
     fun buildBPSWebURL(
         endpointURL: URL,
@@ -77,7 +79,7 @@ internal object WebURLBuilder {
         rtpsData: RTPSData?,
         placementData: PlacementData?,
         merchantConfiguration: MerchantConfiguration,
-    ): URL? {
+    ): URL {
         val buyer = merchantConfiguration.buyer
         val billingAddress = buyer?.billingAddress
         val order = rtpsData?.order ?: placementData?.order
@@ -147,19 +149,21 @@ internal object WebURLBuilder {
     /**
      * Appends the non-blank query parameters to the endpoint URL.
      * Values are not percent-encoded, matching the existing Android behavior.
+     *
+     * @throws IllegalStateException if the URL could not be constructed.
      */
     private fun buildURL(
         endpointURL: URL,
         queryParams: Map<String, String?>,
-    ): URL? {
+    ): URL {
         val queryString = queryParams
             .mapNotNull { (key, value) -> value.takeIfNotEmpty()?.let { "$key=$it" } }
             .joinToString("&")
 
         return try {
             URL("$endpointURL?$queryString")
-        } catch (_: MalformedURLException) {
-            null
+        } catch (e: MalformedURLException) {
+            throw IllegalStateException("Invalid endpoint URL provided: $endpointURL", e)
         }
     }
 }
