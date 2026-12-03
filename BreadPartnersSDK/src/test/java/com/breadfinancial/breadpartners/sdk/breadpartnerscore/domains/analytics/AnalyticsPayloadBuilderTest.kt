@@ -92,4 +92,113 @@ class AnalyticsPayloadBuilderTest {
         assertNull(payload.context?.browserCtx?.userAgent)
         assertNull(payload.context?.trackingInfo?.userTrackingId)
     }
+
+    @Test
+    fun emptyFirstEntriesDoNotFallBackToLaterEntries() {
+        val response = PlacementsResponse(
+            placements = listOf(
+                PlacementsModel(),
+                PlacementsModel(
+                    id = "ignored",
+                    renderContext = RenderContextModel(LOCATION = "ignored", SDK_TID = "ignored"),
+                ),
+            ),
+            placementContent = listOf(
+                PlacementContentModel(),
+                PlacementContentModel(id = "ignored", contentType = "ignored"),
+            ),
+        )
+
+        val payload = builder.build(
+            name = "view-placement",
+            placementResponse = response,
+            timestamp = "",
+            apiKey = "",
+            userAgent = null,
+        )
+
+        val eventProperties = payload.props?.eventProperties
+        assertNull(eventProperties?.placement?.id)
+        assertNull(eventProperties?.placement?.placementContentId)
+        assertNull(eventProperties?.placementContent?.id)
+        assertEquals(mapOf("location" to null), eventProperties?.metadata)
+        assertNull(payload.context?.trackingInfo?.userTrackingId)
+        assertEquals("", payload.context?.timestamp)
+        assertEquals("", payload.context?.apiKey)
+    }
+
+    @Test
+    fun placementWithoutContentKeepsPlacementTrackingAndLocation() {
+        val response = PlacementsResponse(
+            placements = listOf(
+                PlacementsModel(
+                    id = "placement",
+                    renderContext = RenderContextModel(LOCATION = "", SDK_TID = "tracking"),
+                ),
+            ),
+        )
+
+        val payload = builder.build(
+            name = "click-placement",
+            placementResponse = response,
+            timestamp = "timestamp",
+            apiKey = "key",
+            userAgent = "",
+        )
+
+        val eventProperties = payload.props?.eventProperties
+        assertEquals("placement", eventProperties?.placement?.id)
+        assertNull(eventProperties?.placement?.placementContentId)
+        assertNull(eventProperties?.placement?.overlayContentId)
+        assertEquals(mapOf("location" to ""), eventProperties?.metadata)
+        assertEquals("tracking", payload.context?.trackingInfo?.userTrackingId)
+        assertEquals("", payload.context?.browserCtx?.userAgent)
+    }
+
+    @Test
+    fun contentWithoutPlacementPreservesEmptyAndPartialMetadata() {
+        val response = PlacementsResponse(
+            placementContent = listOf(
+                PlacementContentModel(
+                    id = "",
+                    contentType = "",
+                    metadata = MetadataModel(placementId = "", messageId = " "),
+                ),
+            ),
+        )
+
+        val payload = builder.build(
+            name = "",
+            placementResponse = response,
+            timestamp = "timestamp",
+            apiKey = "key",
+            userAgent = null,
+        )
+
+        val eventProperties = payload.props?.eventProperties
+        assertNull(eventProperties?.placement?.id)
+        assertEquals("", eventProperties?.placement?.placementContentId)
+        assertEquals("", eventProperties?.placement?.overlayContentId)
+        assertEquals("", eventProperties?.placementContent?.contentType)
+        assertEquals("", eventProperties?.placementContent?.metadata?.placementId)
+        assertEquals(" ", eventProperties?.placementContent?.metadata?.messageId)
+        assertEquals("", payload.name)
+        assertNull(payload.context?.trackingInfo?.userTrackingId)
+    }
+
+    @Test
+    fun repeatedBuildsUseOnlySuppliedContextValues() {
+        val response = PlacementsResponse()
+
+        val first = builder.build("view-placement", response, "first", "one", "device-one")
+        val second = builder.build("view-placement", response, "second", "two", "device-two")
+
+        assertEquals("first", first.context?.timestamp)
+        assertEquals("one", first.context?.apiKey)
+        assertEquals("device-one", first.context?.browserCtx?.userAgent)
+        assertEquals("second", second.context?.timestamp)
+        assertEquals("two", second.context?.apiKey)
+        assertEquals("device-two", second.context?.browserCtx?.userAgent)
+        assertEquals(builder.build("view-placement", response, "first", "one", "device-one"), first)
+    }
 }
