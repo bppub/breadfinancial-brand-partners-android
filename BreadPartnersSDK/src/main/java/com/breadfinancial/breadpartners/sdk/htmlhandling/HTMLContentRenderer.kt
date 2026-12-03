@@ -13,8 +13,9 @@
 package com.breadfinancial.breadpartners.sdk.htmlhandling
 
 import android.content.Context
-import com.breadfinancial.breadpartners.sdk.analytics.AnalyticsManager
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.analytics.models.AnalyticsEvent
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.models.BrandConfiguration
+import com.breadfinancial.breadpartners.sdk.core.BreadPartnersSDK
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
 import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration
 import com.breadfinancial.breadpartners.sdk.core.models.PlacementsConfiguration
@@ -27,6 +28,9 @@ import com.breadfinancial.breadpartners.sdk.htmlhandling.uicomponents.popup.Popu
 import com.breadfinancial.breadpartners.sdk.networking.models.PlacementsResponse
 import com.breadfinancial.breadpartners.sdk.utilities.Constants
 import com.breadfinancial.breadpartners.sdk.utilities.Logger
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 
 /**
  * Responsible for parsing HTML content and rendering corresponding native UI elements.
@@ -62,7 +66,7 @@ class HTMLContentRenderer internal constructor(
         )
 
         Logger.logTextPlacementModelDetails(textPlacementModel!!)
-        AnalyticsManager().sendViewPlacement(responseModel)
+        sendAnalytics(AnalyticsEvent.VIEW_PLACEMENT, responseModel)
         if (splitTextAndAction) {
             renderTextAndButton()
         } else {
@@ -96,7 +100,7 @@ class HTMLContentRenderer internal constructor(
                 Constants.nativeSDKAlertTitle(),
                 Constants.missingPopupPlacementError,
             )
-        AnalyticsManager().sendClickPlacement(responseModel)
+        sendAnalytics(AnalyticsEvent.CLICK_PLACEMENT, responseModel)
 
         createPopupOverlay(popupPlacementModel, overlayType)
     }
@@ -126,6 +130,22 @@ class HTMLContentRenderer internal constructor(
      */
     private fun configurePopupPresentation(popupDialog: PopupDialog) {
         callback(BreadPartnerEvent.RenderPopupView(dialogFragment = popupDialog))
+    }
+
+    /**
+     * Sends an analytics [event] for [placementResponse] in the background using the SDK's analytics reporter.
+     */
+    private fun sendAnalytics(
+        event: AnalyticsEvent,
+        placementResponse: PlacementsResponse,
+    ) {
+        val sdk = BreadPartnersSDK.getInstance()
+        val dependencies = sdk.dependencies
+        val httpClient = dependencies.httpClientFactory.makeClient(sdk.makeLogger())
+        val reporter = dependencies.analyticsReporterFactory.makeReporter(httpClient)
+        CoroutineScope(Dispatchers.IO).launch {
+            reporter.send(event, placementResponse)
+        }
     }
 
     /**
