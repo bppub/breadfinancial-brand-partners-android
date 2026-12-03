@@ -12,9 +12,9 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.service
 
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models.RTPSData
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPClient
-import com.breadfinancial.breadpartners.sdk.core.models.RTPSData
 import java.net.URL
 
 /**
