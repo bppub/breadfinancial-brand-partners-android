@@ -42,4 +42,3 @@ internal object RTPSConstants {
     const val prescreenRequiredFieldsError =
         "Error: Prescreen requires customer information: firstname, lastname, and complete billing address must be provided in MerchantConfiguration."
 }
-
