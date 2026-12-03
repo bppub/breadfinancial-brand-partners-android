@@ -26,11 +26,6 @@ import org.junit.Assert.assertSame
 import org.junit.Assert.fail
 import org.junit.Test
 
-/**
- * Verifies the RTPS test doubles behave as documented, mirroring the Swift `RTPSServiceTestDoublesTests`.
- *
- * Deviation: Swift asserts on `NSError` domain and code; Kotlin asserts on the exception instance and message.
- */
 class RTPSServiceTestDoublesTests {
     @Test
     fun stubRecaptchaProviderDefaultsToASuccessfulTokenAndRecordsExecution() =

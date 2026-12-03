@@ -32,12 +32,6 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Port of the Swift `RTPSServiceTests`.
- *
- * Deviation: the Swift incapsula tests for a missing HTML body or URL are not ported,
- * because [SecurityChallengeException] requires both values.
- */
 class RTPSServiceTests {
     private fun service(
         recaptcha: StubRecaptchaProvider = StubRecaptchaProvider(),

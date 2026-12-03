@@ -24,8 +24,6 @@ import java.nio.charset.StandardCharsets
 /**
  * Platform-independent log message formatter. Counterpart of the iOS `CoreLogger`.
  * Only builds message strings; delivery is the responsibility of the Android layer.
- *
- * Intentional deviation from Swift: JSON is pretty-printed with Gson (2-space indent, `"key": value`).
  */
 internal class LogFormatter {
     fun requestMessage(

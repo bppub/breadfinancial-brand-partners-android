@@ -87,7 +87,7 @@ class LiveBrandConfigurationResponseDecoderTest {
     }
 
     @Test
-    fun partialPayloadWithAllSwiftKeysDecodes() {
+    fun partialPayloadWithAllKeysDecodes() {
         val configuration = decoder.decode(
             """
             {"$CONFIG_KEY":{
