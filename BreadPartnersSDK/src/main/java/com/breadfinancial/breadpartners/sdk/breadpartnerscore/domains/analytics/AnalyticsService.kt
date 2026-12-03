@@ -66,7 +66,6 @@ internal class AnalyticsService(
                 ),
             )
         } catch (e: Exception) {
-            // Analytics is fire-and-forget; transport and encoding errors are ignored.
         }
     }
 }
