@@ -269,5 +269,3 @@ class WebURLBuilderTest {
         assertNull(query(url)["urlPath"])
     }
 }
-
-
