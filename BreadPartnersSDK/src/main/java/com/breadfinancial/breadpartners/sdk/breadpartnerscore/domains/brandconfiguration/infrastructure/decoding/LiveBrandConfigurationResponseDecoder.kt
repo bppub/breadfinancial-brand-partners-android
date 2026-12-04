@@ -44,9 +44,6 @@ private data class BrandConfigurationResponse(
     val config: BrandConfigurationPayload? = null,
 )
 
-// Defaults mirror the Swift decoder: an absent key becomes "". Gson uses the
-// no-arg constructor Kotlin generates, so the defaults apply. An explicit JSON
-// null still arrives as null, so the mapped fields below call orEmpty().
 private data class BrandConfigurationPayload(
     val recaptchaEnabledQA: String? = "",
     val recaptchaSiteKeyQA: String? = "",
