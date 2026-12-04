@@ -1,33 +1,23 @@
 //------------------------------------------------------------------------------
-//  File:          Analytics.kt
+//  File:          AnalyticsModels.kt
 //  Author(s):     Bread Financial
-//  Date:          27 March 2025
+//  Date:          31 December 2026
 //
-//  Descriptions:  This file is part of the BreadPartnersSDK for Android,
+//  Descriptions:  This file is part of the BreadPartners SDK for Android,
 //  providing UI components and functionalities to integrate Bread Financial
 //  services into partner applications.
 //
-//  © 2025 Bread Financial
+//  © 2026 Bread Financial
 //------------------------------------------------------------------------------
 
-package com.breadfinancial.breadpartners.sdk.analytics.models
+package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.analytics.models
 
 import com.breadfinancial.breadpartners.sdk.networking.models.MetadataModel
 
 /**
- * Data model representing analytics-related information for tracking events
- * within the SDK.
+ * Platform-independent analytics payload models.
  */
-data class Analytics(
-    val placementContent: PlacementContent?,
-    val placement: Placement?,
-    val eventProperties: EventProperties?,
-    val props: Props?,
-    val browserCtx: BrowserCtx?,
-    val trackingInfo: TrackingInfo?,
-    val context: Context?,
-    val payload: Payload?,
-) {
+internal object AnalyticsModels {
     data class PlacementContent(
         val id: String?,
         val contentType: String?,
@@ -52,12 +42,6 @@ data class Analytics(
         val userProperties: Map<String, String>?,
     )
 
-    data class BrowserCtx(
-        val library: Library?,
-        val userAgent: String?,
-        val page: Page?,
-    )
-
     data class Library(
         val name: String?,
         val version: String?,
@@ -66,6 +50,12 @@ data class Analytics(
     data class Page(
         val path: String?,
         val url: String?,
+    )
+
+    data class BrowserCtx(
+        val library: Library?,
+        val userAgent: String?,
+        val page: Page?,
     )
 
     data class TrackingInfo(
