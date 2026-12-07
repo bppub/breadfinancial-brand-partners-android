@@ -15,7 +15,7 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
 /**
  * Configuration for defining placement options in BreadPartners.
  */
-internal data class PlacementData(
+data class PlacementData(
     var financingType: BreadPartnersFinancingType? = null,
     var locationType: BreadPartnersLocationType? = null,
     var placementId: String? = null,
@@ -33,7 +33,7 @@ internal data class PlacementData(
 /**
  * Specifies the location type where the placement is rendered.
  */
-internal enum class BreadPartnersLocationType(
+enum class BreadPartnersLocationType(
     val value: String,
 ) {
     BAG("bag"),
@@ -81,7 +81,7 @@ internal enum class BreadPartnersLocationType(
 /**
  * Specifies the type of financing for the placement.
  */
-internal enum class BreadPartnersFinancingType(
+enum class BreadPartnersFinancingType(
     val value: String,
 ) {
     CARD("card"),
@@ -92,7 +92,7 @@ internal enum class BreadPartnersFinancingType(
 /**
  * Specifies the order configuration associated with the placement.
  */
-internal data class Order(
+data class Order(
     var subTotal: CurrencyValue? = null,
     var totalDiscounts: CurrencyValue? = null,
     var totalPrice: CurrencyValue? = null,
@@ -108,7 +108,7 @@ internal data class Order(
 /**
  * Specifies a currency value.
  */
-internal data class CurrencyValue(
+data class CurrencyValue(
     var currency: String? = null,
     var value: Long? = null,
 )
@@ -116,7 +116,7 @@ internal data class CurrencyValue(
 /**
  * Specifies pickup information for an order.
  */
-internal data class PickupInformation(
+data class PickupInformation(
     var name: Name? = null,
     var phone: String? = null,
     var address: BreadPartnersAddress? = null,
@@ -126,7 +126,7 @@ internal data class PickupInformation(
 /**
  * Specifies a person's name.
  */
-internal data class Name(
+data class Name(
     var givenName: String? = null,
     var familyName: String? = null,
     var additionalName: String? = null,
@@ -135,7 +135,7 @@ internal data class Name(
 /**
  * Specifies cart item information.
  */
-internal data class Item(
+data class Item(
     var name: String? = null,
     var category: String? = null,
     var quantity: Int? = null,
@@ -156,7 +156,7 @@ internal data class Item(
 /**
  * Enum representing different fulfillment types for orders.
  */
-internal enum class OrderFulfillmentType(
+enum class OrderFulfillmentType(
     val value: String,
 ) {
     PICKUP("PICKUP"),
@@ -168,7 +168,7 @@ internal enum class OrderFulfillmentType(
 /**
  * Enum representing different fulfillment types for items.
  */
-internal enum class ItemFulfillmentType(
+enum class ItemFulfillmentType(
     val value: String,
 ) {
     PICKUP("PICKUP"),
@@ -179,4 +179,4 @@ internal enum class ItemFulfillmentType(
 /**
  * Set of ineligible item categories for BNPL.
  */
-internal val INELIGIBLE_ITEM_CATEGORIES = setOf("non-leasable", "nonleasable")
+val INELIGIBLE_ITEM_CATEGORIES = setOf("non-leasable", "nonleasable")

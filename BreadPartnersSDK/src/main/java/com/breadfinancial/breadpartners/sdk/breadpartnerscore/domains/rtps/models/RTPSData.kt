@@ -16,7 +16,7 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartne
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersLocationType
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.Order
 
-internal data class RTPSData(
+data class RTPSData(
     var financingType: BreadPartnersFinancingType? = null,
     var order: Order? = null,
     var locationType: BreadPartnersLocationType? = null,
@@ -31,7 +31,7 @@ internal data class RTPSData(
     var mockResponse: BreadPartnersMockOptions? = null,
 )
 
-internal enum class BreadPartnersMockOptions(
+enum class BreadPartnersMockOptions(
     val value: String,
 ) {
     NO_MOCK(""),
