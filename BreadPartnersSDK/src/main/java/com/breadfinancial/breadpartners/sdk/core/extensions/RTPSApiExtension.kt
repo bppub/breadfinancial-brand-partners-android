@@ -16,6 +16,7 @@ import android.content.Context
 import com.breadfinancial.breadpartners.sdk.breadpartners.BreadPartnersSDK
 import com.breadfinancial.breadpartners.sdk.breadpartners.PlacementsConfiguration
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.mapping.updateMerchantConfiguration
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.WebURLBuilder
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.APIEndpoint
@@ -23,7 +24,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpcli
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.decodeJSON
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.takeIfNotEmpty
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
-import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
 import com.breadfinancial.breadpartners.sdk.htmlhandling.ChallengeDialog
 import com.breadfinancial.breadpartners.sdk.htmlhandling.HTMLContentParser
 import com.breadfinancial.breadpartners.sdk.htmlhandling.HTMLContentRenderer

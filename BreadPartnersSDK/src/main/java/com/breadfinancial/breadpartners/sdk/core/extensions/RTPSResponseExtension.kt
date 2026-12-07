@@ -17,7 +17,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartne
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersBuyer
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
 
-
 /**
  * Updates a MerchantConfiguration with buyer information from the RTPS response.
  *

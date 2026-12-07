@@ -14,7 +14,6 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiend
 
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
 
-
 /**
  * Base URLs used to build SDK API endpoints.
  *

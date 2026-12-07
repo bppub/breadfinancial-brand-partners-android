@@ -5,10 +5,10 @@ import android.app.Application
 import android.content.Context
 import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.logging.Logger
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.models.BrandConfiguration
-import com.breadfinancial.breadpartners.sdk.core.extensions.fetchPlacementData
-import com.breadfinancial.breadpartners.sdk.core.extensions.rtpsCall
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
+import com.breadfinancial.breadpartners.sdk.core.extensions.fetchPlacementData
+import com.breadfinancial.breadpartners.sdk.core.extensions.rtpsCall
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
 import com.breadfinancial.breadpartners.sdk.utilities.BreadPartnerDefaults
 import kotlinx.coroutines.CompletableDeferred

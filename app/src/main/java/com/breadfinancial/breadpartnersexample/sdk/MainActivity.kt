@@ -34,7 +34,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.res.ResourcesCompat
 import com.breadfinancial.breadpartners.sdk.breadpartners.BreadPartnersSDK
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
+import com.breadfinancial.breadpartners.sdk.breadpartners.PlacementsConfiguration
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersAddress
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersBuyer
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
@@ -46,7 +46,7 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.Name
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.Order
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.PickupInformation
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.PlacementData
-import com.breadfinancial.breadpartners.sdk.breadpartners.PlacementsConfiguration
+import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
 import com.breadfinancial.breadpartners.sdk.core.models.PopUpStyling
 import com.breadfinancial.breadpartners.sdk.core.models.PopupActionButtonStyle
 import com.breadfinancial.breadpartners.sdk.core.models.PopupTextStyle

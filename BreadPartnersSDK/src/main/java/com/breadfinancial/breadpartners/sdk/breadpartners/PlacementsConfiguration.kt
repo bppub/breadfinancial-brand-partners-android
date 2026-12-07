@@ -4,7 +4,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.model
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.PlacementData
 import com.breadfinancial.breadpartners.sdk.core.models.PopUpStyling
 
-
 /**
  * Data class that provides configurations for the `registerPlacement` or `submitRTPS` methods.
  *

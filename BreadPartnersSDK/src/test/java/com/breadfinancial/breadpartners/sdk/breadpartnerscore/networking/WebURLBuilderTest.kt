@@ -12,7 +12,6 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking
 
-
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models.BreadPartnersMockOptions
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models.RTPSData
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersAddress

@@ -17,7 +17,6 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.model
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.takeIfNotEmpty
 
-
 /**
  * Builder class to create a RTPSRequest for RTPS flow.
  */

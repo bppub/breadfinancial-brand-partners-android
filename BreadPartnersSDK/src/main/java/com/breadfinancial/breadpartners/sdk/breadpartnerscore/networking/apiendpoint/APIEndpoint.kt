@@ -14,7 +14,6 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiend
 
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
 
-
 /**
  * Describes every API endpoint the SDK talks to and builds its full URL.
  */

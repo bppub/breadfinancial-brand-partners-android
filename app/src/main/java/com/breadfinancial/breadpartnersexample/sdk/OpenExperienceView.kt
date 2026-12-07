@@ -18,7 +18,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.breadfinancial.breadpartners.sdk.breadpartners.BreadPartnersSDK
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
+import com.breadfinancial.breadpartners.sdk.breadpartners.PlacementsConfiguration
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersAddress
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersBuyer
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
@@ -33,7 +33,7 @@ import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.Order
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.OrderFulfillmentType
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.PickupInformation
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.PlacementData
-import com.breadfinancial.breadpartners.sdk.breadpartners.PlacementsConfiguration
+import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
 import com.breadfinancial.breadpartnersexample.sdk.databinding.ViewOpenexperienceBinding
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 
