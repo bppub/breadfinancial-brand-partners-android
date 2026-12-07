@@ -32,12 +32,11 @@ internal class LiveAnalyticsReporter(
         event: AnalyticsEvent,
         placementResponse: PlacementsResponse,
     ) {
-        val timestamp = TimestampUtils.formattedUTCTimestamp(Date())
         service.send(
             event = event,
             httpClient = httpClient,
             placementResponse = placementResponse,
-            timestamp = timestamp,
+            timestamp = TimestampUtils.formattedUTCTimestamp(Date()),
             apiKey = "",
             userAgent = DeviceInformationProvider.userAgent,
         )
