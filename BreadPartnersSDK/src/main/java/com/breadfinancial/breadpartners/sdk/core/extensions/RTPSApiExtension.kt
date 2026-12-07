@@ -13,6 +13,7 @@
 package com.breadfinancial.breadpartners.sdk.core.extensions
 
 import android.content.Context
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.WebURLBuilder
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.APIEndpoint
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPMethod
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.decodeJSON
@@ -37,7 +38,6 @@ import com.breadfinancial.breadpartners.sdk.networking.models.RTPSResponse
 import com.breadfinancial.breadpartners.sdk.networking.models.getPrescreenResult
 import com.breadfinancial.breadpartners.sdk.networking.requestbuilders.RTPSRequestBuilder
 import com.breadfinancial.breadpartners.sdk.security.RecaptchaManager
-import com.breadfinancial.breadpartners.sdk.utilities.CommonUtils
 import com.breadfinancial.breadpartners.sdk.utilities.Constants
 import com.breadfinancial.breadpartners.sdk.utilities.Constants.prescreenRequiredFieldsError
 import com.breadfinancial.breadpartners.sdk.utilities.Logger
@@ -272,20 +272,23 @@ fun BreadPartnersSDK.fetchRTPSData(
 ) {
     val apiUrl = dependencies.endpointProvider.url(APIEndpoint.GeneratePlacements)
 
-    val webUrl: String? = if (placementsConfiguration.rtpsData?.customerAcceptedOffer == true) {
-        CommonUtils()
-            .buildBpsWebURL(
+    val webUrl: String = if (placementsConfiguration.rtpsData?.customerAcceptedOffer == true) {
+        WebURLBuilder
+            .buildBPSWebURL(
+                endpointURL = dependencies.endpointProvider.url(APIEndpoint.BpsWebUrl),
                 integrationKey = integrationKey,
+                rtpsData = placementsConfiguration.rtpsData,
+                placementData = placementsConfiguration.placementData,
                 merchantConfiguration = merchantConfiguration,
-                placementsConfiguration,
-            )?.toString()
+            ).toString()
     } else {
-        CommonUtils()
+        WebURLBuilder
             .buildRTPSWebURL(
+                endpointURL = dependencies.endpointProvider.url(APIEndpoint.RtpsWebUrl("offer")),
                 integrationKey = integrationKey,
+                rtpsData = placementsConfiguration.rtpsData,
                 merchantConfiguration = merchantConfiguration,
-                rtpsConfig = placementsConfiguration.rtpsData!!,
-            )?.toString()
+            ).toString()
     }
 
     val placementRequest = PlacementRequest(
