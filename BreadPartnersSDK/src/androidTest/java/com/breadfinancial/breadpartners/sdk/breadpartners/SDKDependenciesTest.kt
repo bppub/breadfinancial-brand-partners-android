@@ -13,6 +13,7 @@
 package com.breadfinancial.breadpartners.sdk.breadpartners
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.breadfinancial.breadpartners.sdk.breadpartners.domains.analytics.LiveAnalyticsReporterFactory
 import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.networking.LiveHTTPClientFactory
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.BrandConfigurationService
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.service.BrandConfigurationDependencies
@@ -34,16 +35,19 @@ class SDKDependenciesTest {
         val brandConfigurationService = BrandConfigurationService(
             dependencies = BrandConfigurationDependencies(endpointProvider = endpointProvider),
         )
+        val analyticsReporterFactory = LiveAnalyticsReporterFactory(endpointProvider)
         val dependencies = SDKDependencies(
             environment = BreadPartnersEnvironment.STAGE,
             httpClientFactory = httpClientFactory,
             endpointProvider = endpointProvider,
             brandConfigurationService = brandConfigurationService,
+            analyticsReporterFactory = analyticsReporterFactory,
         )
         assertEquals(BreadPartnersEnvironment.STAGE, dependencies.environment)
         assertSame(httpClientFactory, dependencies.httpClientFactory)
         assertSame(endpointProvider, dependencies.endpointProvider)
         assertSame(brandConfigurationService, dependencies.brandConfigurationService)
+        assertSame(analyticsReporterFactory, dependencies.analyticsReporterFactory)
         assertEquals(
             endpointProvider.url(APIEndpoint.Prescreen),
             dependencies.endpointProvider.url(APIEndpoint.Prescreen),
@@ -57,6 +61,7 @@ class SDKDependenciesTest {
         assertTrue(dependencies.httpClientFactory is LiveHTTPClientFactory)
         assertTrue(dependencies.endpointProvider is LiveAPIEndpointProvider)
         assertTrue(dependencies.brandConfigurationService is BrandConfigurationService)
+        assertTrue(dependencies.analyticsReporterFactory is LiveAnalyticsReporterFactory)
         assertEquals(
             "https://acquire1uat.comenity.net/api/prescreen",
             dependencies.endpointProvider.url(APIEndpoint.Prescreen).toString(),
