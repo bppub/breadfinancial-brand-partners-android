@@ -1,21 +1,8 @@
-//------------------------------------------------------------------------------
-//  File:          BreadPartnersSDK.kt
-//  Author(s):     Bread Financial
-//  Date:          27 March 2025
-//
-//  Descriptions:  This file is part of the BreadPartnersSDK for Android,
-//  providing UI components and functionalities to integrate Bread Financial
-//  services into partner applications.
-//
-//  © 2025 Bread Financial
-//------------------------------------------------------------------------------
-
-package com.breadfinancial.breadpartners.sdk.core
+package com.breadfinancial.breadpartners.sdk.breadpartners
 
 import android.annotation.SuppressLint
 import android.app.Application
 import android.content.Context
-import com.breadfinancial.breadpartners.sdk.breadpartners.SDKDependencies
 import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.logging.Logger
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.models.BrandConfiguration
 import com.breadfinancial.breadpartners.sdk.core.extensions.fetchPlacementData
@@ -29,8 +16,6 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.logging.Logger as logger
-import com.breadfinancial.breadpartners.sdk.utilities.Logger as oldLogger
 
 /**
  * Primary interface class for interacting with the Bread Partners SDK.
@@ -143,7 +128,7 @@ class BreadPartnersSDK private constructor() {
      * Creates and configures a logger instance for the SDK.
      *
      * @param callback An optional callback to handle logging events.
-     * @return A configured [Logger] instance.
+     * @return A configured [com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.logging.Logger] instance.
      */
     internal fun makeLogger(callback: ((BreadPartnerEvent) -> Unit)? = null): Logger {
         val logger = Logger()
@@ -169,7 +154,7 @@ class BreadPartnersSDK private constructor() {
         callback: (BreadPartnerEvent) -> Unit,
     ) {
         if (!checkInitialized(callback)) return
-        oldLogger.callback = callback
+        com.breadfinancial.breadpartners.sdk.utilities.Logger.callback = callback
         CoroutineScope(Dispatchers.Main).launch {
             if (placementsConfiguration.popUpStyling == null) {
                 placementsConfiguration.popUpStyling =
@@ -205,7 +190,7 @@ class BreadPartnersSDK private constructor() {
         callback: (BreadPartnerEvent) -> Unit,
     ) {
         if (!checkInitialized(callback)) return
-        oldLogger.callback = callback
+        com.breadfinancial.breadpartners.sdk.utilities.Logger.callback = callback
         CoroutineScope(Dispatchers.Main).launch {
             if (brandConfiguration == null) {
                 brandConfigDeferred.await()
@@ -238,7 +223,7 @@ class BreadPartnersSDK private constructor() {
         callback: (BreadPartnerEvent) -> Unit,
     ) {
         if (!checkInitialized(callback)) return
-        oldLogger.callback = callback
+        com.breadfinancial.breadpartners.sdk.utilities.Logger.callback = callback
         CoroutineScope(Dispatchers.Main).launch {
             if (placementsConfiguration.popUpStyling == null) {
                 placementsConfiguration.popUpStyling =
