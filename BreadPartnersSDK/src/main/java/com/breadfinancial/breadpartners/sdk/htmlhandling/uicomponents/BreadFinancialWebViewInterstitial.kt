@@ -33,8 +33,8 @@ import android.webkit.WebView.setWebContentsDebuggingEnabled
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import androidx.multidex.BuildConfig
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.OfferResponse
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
-import com.breadfinancial.breadpartners.sdk.core.models.OfferResponse
 import com.breadfinancial.breadpartners.sdk.utilities.Constants
 import com.breadfinancial.breadpartners.sdk.utilities.Logger
 import org.json.JSONObject
@@ -414,11 +414,11 @@ internal class BreadFinancialWebViewInterstitial(
 
                 function isVisible(elem) {
                     return !!(elem.offsetWidth || elem.offsetHeight || elem.getClientRects().length);
-                }        
+                }
                 function handleAnchors() {
                     const anchors = document.querySelectorAll('a[target="_blank"], a[data-open-externally="true"]');
                     const anchorsHTML = Array.from(anchors).map(a => a.outerHTML);
-                    
+
                     if (anchorsHTML.length > 0) {
                         window.Android.logAnchorTags('AnchorTags:\n' + anchorsHTML.join('\n'));
                     } else {
@@ -456,7 +456,7 @@ internal class BreadFinancialWebViewInterstitial(
                 // Initial run
                 handleAnchors();
                 handleRestartButton();
-                
+
                 // Watch for DOM changes
                 const observer = new MutationObserver(function(mutations) {
                     let shouldHandle = false;

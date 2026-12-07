@@ -17,9 +17,9 @@ import com.breadfinancial.breadpartners.sdk.breadpartners.domains.analytics.Live
 import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.networking.LiveHTTPClientFactory
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.BrandConfigurationService
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.service.BrandConfigurationDependencies
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.APIEndpoint
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.LiveAPIEndpointProvider
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue

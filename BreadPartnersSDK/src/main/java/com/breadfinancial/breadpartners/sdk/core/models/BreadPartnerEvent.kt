@@ -16,7 +16,7 @@ import android.text.Spannable
 import android.widget.Button
 import android.widget.TextView
 import androidx.fragment.app.DialogFragment
-import com.breadfinancial.breadpartners.sdk.core.models.OfferResponse as OfferResponseEnum
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.OfferResponse as OfferResponseEnum
 
 /// Enum representing different events supported by BreadPartnerSDK.
 sealed class BreadPartnerEvent {

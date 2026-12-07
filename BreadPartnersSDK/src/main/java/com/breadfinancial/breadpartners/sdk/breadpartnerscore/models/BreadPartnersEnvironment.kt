@@ -18,7 +18,7 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
  * - `STAGE`: Use this environment for testing and development.
  * - `PROD`: Use this environment for production (default).
  */
-internal enum class BreadPartnersEnvironment(
+enum class BreadPartnersEnvironment(
     val value: String,
 ) {
     STAGE("STAGE"),

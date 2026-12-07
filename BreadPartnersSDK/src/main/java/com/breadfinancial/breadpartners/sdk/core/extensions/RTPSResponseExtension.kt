@@ -12,10 +12,11 @@
 
 package com.breadfinancial.breadpartners.sdk.core.extensions
 
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersAddress
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersBuyer
-import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration
-import com.breadfinancial.breadpartners.sdk.networking.models.RTPSResponse
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models.RTPSResponse
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersAddress
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersBuyer
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
+
 
 /**
  * Updates a MerchantConfiguration with buyer information from the RTPS response.

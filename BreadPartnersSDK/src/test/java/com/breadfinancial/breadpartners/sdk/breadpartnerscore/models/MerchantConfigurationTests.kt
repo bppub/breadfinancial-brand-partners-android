@@ -12,7 +12,6 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
 
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

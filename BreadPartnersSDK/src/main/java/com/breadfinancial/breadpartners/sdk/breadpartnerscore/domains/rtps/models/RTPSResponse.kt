@@ -12,7 +12,7 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models
 
-internal data class RTPSResponse(
+data class RTPSResponse(
     val returnCode: String? = null,
     val prescreenId: Long? = null,
     val firstName: String? = null,

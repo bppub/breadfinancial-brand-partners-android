@@ -13,7 +13,6 @@
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
 
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.CoreDefaults
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
 
 /**
  * Data model representing merchant-related configuration

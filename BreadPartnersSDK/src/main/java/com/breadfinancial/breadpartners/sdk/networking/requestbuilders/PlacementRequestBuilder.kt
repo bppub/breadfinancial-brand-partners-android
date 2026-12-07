@@ -14,14 +14,14 @@ package com.breadfinancial.breadpartners.sdk.networking.requestbuilders
 
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.extensions.assignDefined
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.extensions.toQueryString
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersBuyer
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.INELIGIBLE_ITEM_CATEGORIES
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.MoneyUtils
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.takeIfNotEmpty
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersBuyer
-import com.breadfinancial.breadpartners.sdk.core.models.INELIGIBLE_ITEM_CATEGORIES
-import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration
-import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration.PaymentMode
-import com.breadfinancial.breadpartners.sdk.core.models.Order
-import com.breadfinancial.breadpartners.sdk.core.models.PlacementData
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration.PaymentMode
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.Order
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.PlacementData
 import com.breadfinancial.breadpartners.sdk.core.models.UPQAddressRequest
 import com.breadfinancial.breadpartners.sdk.core.models.UnifiedPrequalPathResult
 import com.breadfinancial.breadpartners.sdk.networking.models.ContextRequestBody

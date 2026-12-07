@@ -12,16 +12,17 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking
 
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersAddress
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersBuyer
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersLocationType
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersMockOptions
-import com.breadfinancial.breadpartners.sdk.core.models.CurrencyValue
-import com.breadfinancial.breadpartners.sdk.core.models.Item
-import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration
-import com.breadfinancial.breadpartners.sdk.core.models.Order
-import com.breadfinancial.breadpartners.sdk.core.models.PlacementData
-import com.breadfinancial.breadpartners.sdk.core.models.RTPSData
+
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models.BreadPartnersMockOptions
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models.RTPSData
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersAddress
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersBuyer
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersLocationType
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.CurrencyValue
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.Item
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.Order
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.PlacementData
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull

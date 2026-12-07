@@ -14,7 +14,7 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.mode
 
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.CoreDefaults
 
-internal data class RTPSRequest(
+data class RTPSRequest(
     val urlPath: String? = null,
     val firstName: String? = null,
     val lastName: String? = null,

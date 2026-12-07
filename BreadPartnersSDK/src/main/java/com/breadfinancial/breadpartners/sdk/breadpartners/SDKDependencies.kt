@@ -19,9 +19,9 @@ import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.network
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.BrandConfigurationService
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.protocols.BrandConfigurationServicing
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.service.BrandConfigurationDependencies
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.APIEndpointProviding
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.LiveAPIEndpointProvider
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
 
 /**
  * Holds the SDK's injectable dependencies.

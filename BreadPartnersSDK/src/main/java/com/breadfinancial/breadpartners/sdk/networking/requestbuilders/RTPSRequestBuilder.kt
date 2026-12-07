@@ -12,10 +12,11 @@
 
 package com.breadfinancial.breadpartners.sdk.networking.requestbuilders
 
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models.RTPSData
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models.RTPSRequest
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.takeIfNotEmpty
-import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration
-import com.breadfinancial.breadpartners.sdk.core.models.RTPSData
-import com.breadfinancial.breadpartners.sdk.networking.models.RTPSRequest
+
 
 /**
  * Builder class to create a RTPSRequest for RTPS flow.

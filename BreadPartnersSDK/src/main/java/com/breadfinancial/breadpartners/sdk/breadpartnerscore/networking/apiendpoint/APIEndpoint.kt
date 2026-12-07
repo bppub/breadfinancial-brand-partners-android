@@ -12,7 +12,8 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint
 
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
+
 
 /**
  * Describes every API endpoint the SDK talks to and builds its full URL.

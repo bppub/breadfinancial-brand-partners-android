@@ -18,17 +18,17 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.breadfinancial.breadpartners.sdk.breadpartners.BreadPartnersSDK
+import com.breadfinancial.breadpartners.sdk.breadpartners.PlacementsConfiguration
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models.BreadPartnersMockOptions
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models.RTPSData
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersAddress
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersBuyer
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersLocationType
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.CurrencyValue
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.Order
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersAddress
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersBuyer
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersLocationType
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersMockOptions
-import com.breadfinancial.breadpartners.sdk.core.models.CurrencyValue
-import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration
-import com.breadfinancial.breadpartners.sdk.core.models.Order
-import com.breadfinancial.breadpartners.sdk.core.models.PlacementsConfiguration
-import com.breadfinancial.breadpartners.sdk.core.models.RTPSData
 import com.breadfinancial.breadpartnersexample.sdk.databinding.ViewRtpsBinding
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 

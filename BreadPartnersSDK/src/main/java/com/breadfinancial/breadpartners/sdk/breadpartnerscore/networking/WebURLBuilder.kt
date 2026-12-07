@@ -12,10 +12,10 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking
 
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.rtps.models.RTPSData
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.PlacementData
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.takeIfNotEmpty
-import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration
-import com.breadfinancial.breadpartners.sdk.core.models.PlacementData
-import com.breadfinancial.breadpartners.sdk.core.models.RTPSData
 import java.net.MalformedURLException
 import java.net.URL
 

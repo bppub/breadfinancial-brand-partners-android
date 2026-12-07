@@ -12,7 +12,7 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.models
 
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Test

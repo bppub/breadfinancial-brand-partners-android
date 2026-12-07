@@ -12,7 +12,7 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint
 
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
 import java.net.MalformedURLException
 import java.net.URL
 

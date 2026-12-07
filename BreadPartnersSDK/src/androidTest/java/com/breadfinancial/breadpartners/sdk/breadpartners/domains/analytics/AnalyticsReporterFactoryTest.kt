@@ -15,12 +15,12 @@ package com.breadfinancial.breadpartners.sdk.breadpartners.domains.analytics
 import com.breadfinancial.breadpartners.sdk.breadpartners.infrastructure.device.DeviceInformationProvider
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.analytics.models.AnalyticsEvent
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.analytics.models.AnalyticsModels
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.APIEndpoint
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.apiendpoint.LiveAPIEndpointProvider
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPClient
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.networking.httpclient.HTTPRequest
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.utilities.TimestampUtils
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
 import com.breadfinancial.breadpartners.sdk.networking.models.PlacementsResponse
 import com.google.gson.Gson
 import kotlinx.coroutines.runBlocking

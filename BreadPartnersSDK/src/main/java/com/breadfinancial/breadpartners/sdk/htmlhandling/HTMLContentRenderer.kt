@@ -14,11 +14,11 @@ package com.breadfinancial.breadpartners.sdk.htmlhandling
 
 import android.content.Context
 import com.breadfinancial.breadpartners.sdk.breadpartners.BreadPartnersSDK
+import com.breadfinancial.breadpartners.sdk.breadpartners.PlacementsConfiguration
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.analytics.models.AnalyticsEvent
 import com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.models.BrandConfiguration
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.MerchantConfiguration
 import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnerEvent
-import com.breadfinancial.breadpartners.sdk.core.models.MerchantConfiguration
-import com.breadfinancial.breadpartners.sdk.core.models.PlacementsConfiguration
 import com.breadfinancial.breadpartners.sdk.htmlhandling.extensions.renderTextAndButton
 import com.breadfinancial.breadpartners.sdk.htmlhandling.extensions.renderTextViewWithLink
 import com.breadfinancial.breadpartners.sdk.htmlhandling.uicomponents.models.PlacementOverlayType

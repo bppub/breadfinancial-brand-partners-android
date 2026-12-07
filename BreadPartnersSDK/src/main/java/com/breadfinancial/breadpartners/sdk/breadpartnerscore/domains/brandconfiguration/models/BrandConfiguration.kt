@@ -12,7 +12,8 @@
 
 package com.breadfinancial.breadpartners.sdk.breadpartnerscore.domains.brandconfiguration.models
 
-import com.breadfinancial.breadpartners.sdk.core.models.BreadPartnersEnvironment
+import com.breadfinancial.breadpartners.sdk.breadpartnerscore.models.BreadPartnersEnvironment
+
 
 /**
  * Platform-independent brand configuration holding the reCAPTCHA site keys per environment.

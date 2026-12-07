@@ -15,7 +15,7 @@ package com.breadfinancial.breadpartners.sdk.breadpartnerscore.models
 /**
  * Represents the possible offer response values sent by the WebView.
  */
-internal enum class OfferResponse(
+enum class OfferResponse(
     val value: String,
 ) {
     /** The user accepted the offer. */
